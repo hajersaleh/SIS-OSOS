@@ -1092,3 +1092,13 @@ Added buglog entries bug-131 through bug-135 and 4 new `.wolf/cerebrum.md` Key L
 PRD matrix regenerated: **135 Done / 13 Partial / 2 Untested / 4 Gap** (up from 133/13/4/4 — RPT-F-04 and the Cashier module both flipped from Untested/Gap to Done). Copied to `docs/UserManuals/SIS_PRD_Traceability_Matrix_v1.0.docx`.
 
 **Remaining open items**: the CI workflow is unvalidated (no git repo, no working Docker in this sandbox); the 2 remaining Untested rows are BO-1..7 (business-outcome metrics needing production traffic) and TDE (skipped per the user's own earlier instruction this session); the 4 remaining Gap rows are all genuinely infra-only (SSRS, cloud deployment, backup, DR).
+
+## Git repository initialized (2026-08-01)
+
+Ran `git init` at the project root per explicit user instruction. Pre-flight audit read `backend/.env` (found real live secrets: `SMTP_PASS`, `DB_PASSWORD`, `JWT_SECRET`, `JWT_REFRESH_SECRET`, `SMS_API_KEY`), confirmed `backend/uploads/` (real admission docs, branding images, student photos) and `backend/exports-private/` (real generated CSV exports) contain genuine PII/content. Wrote a root `.gitignore` excluding `node_modules/`, `.env*` (with `.env.example` explicitly un-ignored), build output, `backend/uploads/`, `backend/exports-private/`, logs, coverage, editor/OS files.
+
+Blocker hit: `git add -A` failed with `error: open("backend/src/nul")` — a 0-byte junk file named `nul` (a reserved Windows device name), almost certainly created accidentally by a `> nul`-style redirect run in a non-cmd shell at some earlier point (dated Jul 23). Deleted it (empty, no content lost) and staging succeeded.
+
+Verified before committing: 485 files staged, zero `node_modules` entries, zero `uploads/`/`exports-private/` paths, only `backend/.env.example`/`frontend/.env.example` matched `.env*` (real `.env` files correctly excluded).
+
+No git identity existed on this machine (not even global). Asked the user rather than guessing; set repo-local (not global) `user.name=Waleed` / `user.email=azizooo5@gmail.com` via `git config` (no `--global`), then created the initial commit (`6eb1413`) with the standard `Co-Authored-By: Claude Sonnet 5` trailer. Working tree is clean. No remote configured — nothing pushed anywhere. The CI workflow (`.github/workflows/test.yml`) built earlier this session is now technically triggerable but only once a remote is added, which was not requested.

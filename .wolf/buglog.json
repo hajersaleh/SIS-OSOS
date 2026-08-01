@@ -2575,6 +2575,23 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-08-01T10:11:41.275Z"
+    },
+    {
+      "id": "bug-136",
+      "timestamp": "2026-08-01T00:00:00Z",
+      "error_message": "git add -A failed: error: open(\"backend/src/nul\"): No such file or directory / unable to index file backend/src/nul",
+      "file": "backend/src/nul",
+      "root_cause": "A 0-byte file literally named nul existed inside backend/src (dated Jul 23), almost certainly created by a shell redirect like \"> nul\" run in a non-cmd shell (nul is a reserved Windows device name, not a valid file target outside cmd.exe) instead of the intended /dev/null or NUL-via-cmd behavior.",
+      "fix": "Deleted the empty backend/src/nul file (no content lost) before git init/add; git add -A then succeeded.",
+      "tags": [
+        "git",
+        "windows",
+        "reserved-filename",
+        "staging"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-08-01T00:00:00Z"
     }
   ]
 }
