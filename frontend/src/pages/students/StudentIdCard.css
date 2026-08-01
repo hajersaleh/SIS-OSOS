@@ -1,0 +1,323 @@
+/* StudentIdCardModal — CR80-ratio (1.586) flip card. Front background mirrors
+   LoginPage's branding treatment (real login-background image + scrim, or a
+   gradient-mesh fallback rooted in the live --sis-primary/--sis-secondary
+   tokens) so the card always reflects the organization's real branding. */
+
+.sis-idcard-scene {
+  width: min(360px, 100%);
+  margin: 0 auto;
+  perspective: 1800px;
+}
+
+.sis-idcard {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.586;
+  transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.sis-idcard.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.sis-idcard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* ---- front ---- */
+
+.sis-idcard-front {
+  color: #fff;
+}
+
+.sis-idcard-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.sis-idcard-bg--fallback {
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(var(--bs-primary-rgb, 30, 58, 95), 0.6), transparent 45%),
+    radial-gradient(circle at 88% 85%, rgba(var(--bs-secondary-rgb, 200, 146, 42), 0.4), transparent 50%),
+    linear-gradient(160deg, #0b0e14 0%, #141924 55%, #0b0e14 100%);
+}
+
+.sis-idcard-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(6, 8, 12, 0.35) 0%, rgba(6, 8, 12, 0.72) 100%);
+}
+
+.sis-idcard-content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 14px 16px;
+}
+
+.sis-idcard-org {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sis-idcard-org-mark {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.sis-idcard-org-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sis-idcard-org-name {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.sis-idcard-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sis-idcard-photo {
+  width: 62px;
+  height: 74px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.sis-idcard-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sis-idcard-identity {
+  min-width: 0;
+}
+
+.sis-idcard-name {
+  font-weight: 700;
+  font-size: 0.98rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sis-idcard-number {
+  font-size: 0.78rem;
+  opacity: 0.85;
+  margin-bottom: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sis-idcard-line {
+  font-size: 0.72rem;
+  opacity: 0.75;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sis-idcard-footer-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.sis-idcard-dates {
+  display: flex;
+  gap: 14px;
+  font-size: 0.68rem;
+}
+
+.sis-idcard-dates > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.sis-idcard-date-label {
+  opacity: 0.6;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sis-idcard-role {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  text-transform: uppercase;
+}
+
+.sis-idcard-role--expired {
+  background: #dc3545;
+  color: #fff;
+}
+
+/* ---- back ---- */
+
+.sis-idcard-back-theme {
+  background: linear-gradient(160deg, #1a1f2b 0%, #10131a 100%);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.sis-idcard-back {
+  transform: rotateY(180deg);
+}
+
+.sis-idcard-stripe {
+  width: 100%;
+  height: 34px;
+  background: #05070a;
+  margin-top: 16px;
+}
+
+.sis-idcard-back-content {
+  padding: 14px 16px 10px;
+}
+
+.sis-idcard-back-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 6px;
+}
+
+.sis-idcard-back-text {
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.82);
+  margin-bottom: 6px;
+}
+
+.sis-idcard-back-footer {
+  font-size: 0.66rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 10px;
+}
+
+.sis-idcard-barcode {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 26px;
+  margin-bottom: 4px;
+}
+
+.sis-idcard-barcode span {
+  display: inline-block;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.sis-idcard-barcode-number {
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+}
+
+/* ---- responsive ---- */
+
+@media (max-width: 420px) {
+  .sis-idcard-name {
+    font-size: 0.88rem;
+  }
+  .sis-idcard-photo {
+    width: 54px;
+    height: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sis-idcard {
+    transition: none;
+  }
+}
+
+/* ---- print ----
+   3D transform/backface-visibility renders unreliably across browsers'
+   print engines, so print gets its own flat, non-flipped, front-then-back
+   layout at true CR80 size (3.375in x 2.125in) instead of reusing the
+   interactive flip markup. */
+
+.sis-idcard-print {
+  display: none;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .sis-idcard-print,
+  .sis-idcard-print * {
+    visibility: visible;
+  }
+
+  .sis-idcard-screen-only {
+    display: none !important;
+  }
+
+  .sis-idcard-print {
+    display: block;
+    position: fixed;
+    inset: 0;
+    padding: 0.4in;
+  }
+
+  .sis-idcard-print-face {
+    position: relative;
+    width: 3.375in;
+    height: 2.125in;
+    border-radius: 0.15in;
+    overflow: hidden;
+    margin-bottom: 0.3in;
+    border: 1px solid #999;
+    box-shadow: none;
+  }
+}

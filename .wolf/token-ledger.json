@@ -1,0 +1,4800 @@
+{
+  "version": 1,
+  "created_at": "2026-06-22T10:39:30.781Z",
+  "lifetime": {
+    "total_tokens_estimated": 2771438,
+    "total_reads": 230,
+    "total_writes": 588,
+    "total_sessions": 20,
+    "anatomy_hits": 175,
+    "anatomy_misses": 9,
+    "repeated_reads_blocked": 63,
+    "estimated_savings_vs_bare_cli": 161208
+  },
+  "sessions": [
+    {
+      "id": "session-2026-06-22-1506",
+      "started": "2026-06-22T11:06:24.988Z",
+      "ended": "2026-06-22T11:07:17.950Z",
+      "reads": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS/.claude/settings.json",
+          "tokens_estimated": 441,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [],
+      "totals": {
+        "input_tokens_estimated": 441,
+        "output_tokens_estimated": 0,
+        "reads_count": 1,
+        "writes_count": 0,
+        "repeated_reads_blocked": 0,
+        "anatomy_lookups": 1
+      }
+    },
+    {
+      "id": "session-2026-06-23-1506",
+      "started": "2026-06-23T11:06:30.270Z",
+      "ended": "2026-06-23T11:10:28.251Z",
+      "reads": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 690,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2357,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 740,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2525,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2584,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4743,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 3047,
+        "output_tokens_estimated": 10592,
+        "reads_count": 2,
+        "writes_count": 4,
+        "repeated_reads_blocked": 1,
+        "anatomy_lookups": 1
+      }
+    },
+    {
+      "id": "session-2026-06-23-1506",
+      "started": "2026-06-23T11:06:30.270Z",
+      "ended": "2026-06-23T11:10:47.889Z",
+      "reads": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 690,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2357,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 740,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2525,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2584,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4743,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 3077,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3408,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 3047,
+        "output_tokens_estimated": 17077,
+        "reads_count": 2,
+        "writes_count": 6,
+        "repeated_reads_blocked": 1,
+        "anatomy_lookups": 1
+      }
+    },
+    {
+      "id": "session-2026-06-23-1506",
+      "started": "2026-06-23T11:06:30.270Z",
+      "ended": "2026-06-23T11:10:58.468Z",
+      "reads": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 690,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2357,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 740,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2525,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2584,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4743,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 3077,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3408,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 3047,
+        "output_tokens_estimated": 17077,
+        "reads_count": 2,
+        "writes_count": 6,
+        "repeated_reads_blocked": 1,
+        "anatomy_lookups": 1
+      }
+    },
+    {
+      "id": "session-2026-06-23-1506",
+      "started": "2026-06-23T11:06:30.270Z",
+      "ended": "2026-06-23T11:11:12.506Z",
+      "reads": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 690,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2357,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 740,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2525,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2584,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4743,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 3077,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3408,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 2056,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 3047,
+        "output_tokens_estimated": 19133,
+        "reads_count": 2,
+        "writes_count": 7,
+        "repeated_reads_blocked": 1,
+        "anatomy_lookups": 1
+      }
+    },
+    {
+      "id": "session-2026-06-23-1506",
+      "started": "2026-06-23T11:06:30.270Z",
+      "ended": "2026-06-23T11:11:29.061Z",
+      "reads": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 690,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2357,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 740,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2525,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2584,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4743,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 3077,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3408,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 2056,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 5125,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 3047,
+        "output_tokens_estimated": 24258,
+        "reads_count": 2,
+        "writes_count": 8,
+        "repeated_reads_blocked": 1,
+        "anatomy_lookups": 1
+      }
+    },
+    {
+      "id": "session-2026-06-23-1506",
+      "started": "2026-06-23T11:06:30.270Z",
+      "ended": "2026-06-23T11:11:41.262Z",
+      "reads": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 690,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2357,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 740,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2525,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2584,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4743,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 3077,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3408,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 2056,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 5125,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_AdmissionManagement.sql",
+          "tokens_estimated": 4102,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 3047,
+        "output_tokens_estimated": 28360,
+        "reads_count": 2,
+        "writes_count": 9,
+        "repeated_reads_blocked": 1,
+        "anatomy_lookups": 1
+      }
+    },
+    {
+      "id": "session-2026-06-23-1506",
+      "started": "2026-06-23T11:06:30.270Z",
+      "ended": "2026-06-23T11:12:01.109Z",
+      "reads": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 690,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2357,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4427,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 2872,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 4784,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 1919,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2412,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3180,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 740,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2525,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2584,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4743,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 3077,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3408,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 2056,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 5125,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_AdmissionManagement.sql",
+          "tokens_estimated": 4102,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 22641,
+        "output_tokens_estimated": 28360,
+        "reads_count": 8,
+        "writes_count": 9,
+        "repeated_reads_blocked": 1,
+        "anatomy_lookups": 6
+      }
+    },
+    {
+      "id": "session-2026-06-23-1506",
+      "started": "2026-06-23T11:06:30.270Z",
+      "ended": "2026-06-23T11:12:14.868Z",
+      "reads": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 690,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2357,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4427,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 2872,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 4784,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 1919,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2412,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3180,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 740,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2525,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2584,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4743,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 3077,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3408,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 2056,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 5125,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_AdmissionManagement.sql",
+          "tokens_estimated": 4102,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_Student_Domain.sql",
+          "tokens_estimated": 5483,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_StudentManagement.sql",
+          "tokens_estimated": 3421,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 22641,
+        "output_tokens_estimated": 37264,
+        "reads_count": 8,
+        "writes_count": 11,
+        "repeated_reads_blocked": 1,
+        "anatomy_lookups": 6
+      }
+    },
+    {
+      "id": "session-2026-06-23-1506",
+      "started": "2026-06-23T11:06:30.270Z",
+      "ended": "2026-06-23T11:12:29.373Z",
+      "reads": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 690,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2357,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4427,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 2872,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 4784,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 1919,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2412,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3180,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 740,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2525,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2584,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4743,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 3077,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3408,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 2056,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 5125,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_AdmissionManagement.sql",
+          "tokens_estimated": 4102,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_Student_Domain.sql",
+          "tokens_estimated": 5483,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_StudentManagement.sql",
+          "tokens_estimated": 3421,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 22641,
+        "output_tokens_estimated": 37264,
+        "reads_count": 8,
+        "writes_count": 11,
+        "repeated_reads_blocked": 1,
+        "anatomy_lookups": 6
+      }
+    },
+    {
+      "id": "session-2026-06-23-1506",
+      "started": "2026-06-23T11:06:30.270Z",
+      "ended": "2026-06-23T11:12:45.040Z",
+      "reads": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 690,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2357,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4427,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 2872,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 4784,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 1919,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2412,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3180,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 740,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2525,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2584,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4743,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 3077,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3408,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 2056,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 5125,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_AdmissionManagement.sql",
+          "tokens_estimated": 4102,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_Student_Domain.sql",
+          "tokens_estimated": 5483,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_StudentManagement.sql",
+          "tokens_estimated": 3421,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/07_FacultyManagement.sql",
+          "tokens_estimated": 1913,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 22641,
+        "output_tokens_estimated": 39177,
+        "reads_count": 8,
+        "writes_count": 12,
+        "repeated_reads_blocked": 1,
+        "anatomy_lookups": 6
+      }
+    },
+    {
+      "id": "session-2026-06-23-1506",
+      "started": "2026-06-23T11:06:30.270Z",
+      "ended": "2026-06-23T11:13:01.917Z",
+      "reads": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 690,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2357,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4427,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 2872,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 4784,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 1919,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2412,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3180,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 740,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2525,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2584,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4743,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 3077,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3408,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 2056,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 5125,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_AdmissionManagement.sql",
+          "tokens_estimated": 4102,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_Student_Domain.sql",
+          "tokens_estimated": 5483,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_StudentManagement.sql",
+          "tokens_estimated": 3421,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/07_FacultyManagement.sql",
+          "tokens_estimated": 1913,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_CourseRegistration.sql",
+          "tokens_estimated": 2425,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 22641,
+        "output_tokens_estimated": 41602,
+        "reads_count": 8,
+        "writes_count": 13,
+        "repeated_reads_blocked": 1,
+        "anatomy_lookups": 6
+      }
+    },
+    {
+      "id": "session-2026-06-23-1506",
+      "started": "2026-06-23T11:06:30.270Z",
+      "ended": "2026-06-23T11:13:38.670Z",
+      "reads": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 690,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2357,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4427,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 2872,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 4784,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 1919,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2412,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3180,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 740,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2525,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2584,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4743,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 3077,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3408,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 2056,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 5125,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_AdmissionManagement.sql",
+          "tokens_estimated": 4102,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_Student_Domain.sql",
+          "tokens_estimated": 5483,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_StudentManagement.sql",
+          "tokens_estimated": 3421,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/07_FacultyManagement.sql",
+          "tokens_estimated": 1913,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_CourseRegistration.sql",
+          "tokens_estimated": 2425,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_Finance.sql",
+          "tokens_estimated": 6733,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/09_TimetableManagement.sql",
+          "tokens_estimated": 1778,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Docs/Frontend/FrontendArchitecture.md",
+          "tokens_estimated": 17130,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/10_AttendanceManagement.sql",
+          "tokens_estimated": 2330,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 22641,
+        "output_tokens_estimated": 69573,
+        "reads_count": 8,
+        "writes_count": 17,
+        "repeated_reads_blocked": 1,
+        "anatomy_lookups": 6
+      }
+    },
+    {
+      "id": "session-2026-06-23-1506",
+      "started": "2026-06-23T11:06:30.270Z",
+      "ended": "2026-06-23T11:13:51.951Z",
+      "reads": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 690,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2357,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4427,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 2872,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 4784,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 1919,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2412,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3180,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 740,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2525,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2584,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4743,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 3077,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3408,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 2056,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 5125,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_AdmissionManagement.sql",
+          "tokens_estimated": 4102,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_Student_Domain.sql",
+          "tokens_estimated": 5483,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_StudentManagement.sql",
+          "tokens_estimated": 3421,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/07_FacultyManagement.sql",
+          "tokens_estimated": 1913,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_CourseRegistration.sql",
+          "tokens_estimated": 2425,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_Finance.sql",
+          "tokens_estimated": 6733,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/09_TimetableManagement.sql",
+          "tokens_estimated": 1778,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Docs/Frontend/FrontendArchitecture.md",
+          "tokens_estimated": 17130,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/10_AttendanceManagement.sql",
+          "tokens_estimated": 2330,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_Assessment_Grades.sql",
+          "tokens_estimated": 3866,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 22641,
+        "output_tokens_estimated": 73439,
+        "reads_count": 8,
+        "writes_count": 18,
+        "repeated_reads_blocked": 1,
+        "anatomy_lookups": 6
+      }
+    },
+    {
+      "id": "session-2026-06-23-1506",
+      "started": "2026-06-23T11:06:30.270Z",
+      "ended": "2026-06-23T11:14:07.840Z",
+      "reads": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 690,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2357,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4427,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 2872,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 4784,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 1919,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2412,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3180,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 740,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2525,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2584,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4743,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 3077,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3408,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 2056,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 5125,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_AdmissionManagement.sql",
+          "tokens_estimated": 4102,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_Student_Domain.sql",
+          "tokens_estimated": 5483,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_StudentManagement.sql",
+          "tokens_estimated": 3421,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/07_FacultyManagement.sql",
+          "tokens_estimated": 1913,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_CourseRegistration.sql",
+          "tokens_estimated": 2425,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_Finance.sql",
+          "tokens_estimated": 6733,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/09_TimetableManagement.sql",
+          "tokens_estimated": 1778,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Docs/Frontend/FrontendArchitecture.md",
+          "tokens_estimated": 17130,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/10_AttendanceManagement.sql",
+          "tokens_estimated": 2330,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_Assessment_Grades.sql",
+          "tokens_estimated": 3866,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/11_ExaminationAndGrading.sql",
+          "tokens_estimated": 3570,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 22641,
+        "output_tokens_estimated": 77009,
+        "reads_count": 8,
+        "writes_count": 19,
+        "repeated_reads_blocked": 1,
+        "anatomy_lookups": 6
+      }
+    },
+    {
+      "id": "session-2026-06-23-1506",
+      "started": "2026-06-23T11:06:30.270Z",
+      "ended": "2026-06-23T11:14:25.220Z",
+      "reads": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 690,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2357,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4427,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 2872,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 4784,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 1919,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2412,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3180,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 740,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2525,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2584,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4743,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 3077,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3408,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 2056,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 5125,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_AdmissionManagement.sql",
+          "tokens_estimated": 4102,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_Student_Domain.sql",
+          "tokens_estimated": 5483,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_StudentManagement.sql",
+          "tokens_estimated": 3421,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/07_FacultyManagement.sql",
+          "tokens_estimated": 1913,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_CourseRegistration.sql",
+          "tokens_estimated": 2425,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_Finance.sql",
+          "tokens_estimated": 6733,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/09_TimetableManagement.sql",
+          "tokens_estimated": 1778,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Docs/Frontend/FrontendArchitecture.md",
+          "tokens_estimated": 17130,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/10_AttendanceManagement.sql",
+          "tokens_estimated": 2330,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_Assessment_Grades.sql",
+          "tokens_estimated": 3866,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/11_ExaminationAndGrading.sql",
+          "tokens_estimated": 3570,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/07_Attendance.sql",
+          "tokens_estimated": 2446,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 22641,
+        "output_tokens_estimated": 79455,
+        "reads_count": 8,
+        "writes_count": 20,
+        "repeated_reads_blocked": 1,
+        "anatomy_lookups": 6
+      }
+    },
+    {
+      "id": "session-2026-06-23-1506",
+      "started": "2026-06-23T11:06:30.270Z",
+      "ended": "2026-06-23T11:14:41.687Z",
+      "reads": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 690,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2357,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4427,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 2872,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 4784,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 1919,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2412,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3180,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 740,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2525,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2584,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4743,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 3077,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3408,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 2056,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 5125,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_AdmissionManagement.sql",
+          "tokens_estimated": 4102,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_Student_Domain.sql",
+          "tokens_estimated": 5483,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_StudentManagement.sql",
+          "tokens_estimated": 3421,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/07_FacultyManagement.sql",
+          "tokens_estimated": 1913,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_CourseRegistration.sql",
+          "tokens_estimated": 2425,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_Finance.sql",
+          "tokens_estimated": 6733,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/09_TimetableManagement.sql",
+          "tokens_estimated": 1778,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Docs/Frontend/FrontendArchitecture.md",
+          "tokens_estimated": 17130,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/10_AttendanceManagement.sql",
+          "tokens_estimated": 2330,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_Assessment_Grades.sql",
+          "tokens_estimated": 3866,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/11_ExaminationAndGrading.sql",
+          "tokens_estimated": 3570,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/07_Attendance.sql",
+          "tokens_estimated": 2446,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/12_AcademicRecordsAndGraduation.sql",
+          "tokens_estimated": 2081,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 22641,
+        "output_tokens_estimated": 81536,
+        "reads_count": 8,
+        "writes_count": 21,
+        "repeated_reads_blocked": 1,
+        "anatomy_lookups": 6
+      }
+    },
+    {
+      "id": "session-2026-06-23-1506",
+      "started": "2026-06-23T11:06:30.270Z",
+      "ended": "2026-06-23T11:18:25.523Z",
+      "reads": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 690,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2357,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4427,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 2872,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 4784,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 1919,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2412,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3180,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 740,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2525,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2584,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4743,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 3077,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3408,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 2056,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 5125,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_AdmissionManagement.sql",
+          "tokens_estimated": 4102,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_Student_Domain.sql",
+          "tokens_estimated": 5483,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_StudentManagement.sql",
+          "tokens_estimated": 3421,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/07_FacultyManagement.sql",
+          "tokens_estimated": 1913,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_CourseRegistration.sql",
+          "tokens_estimated": 2425,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_Finance.sql",
+          "tokens_estimated": 6733,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/09_TimetableManagement.sql",
+          "tokens_estimated": 1778,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Docs/Frontend/FrontendArchitecture.md",
+          "tokens_estimated": 17130,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/10_AttendanceManagement.sql",
+          "tokens_estimated": 2330,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_Assessment_Grades.sql",
+          "tokens_estimated": 3866,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/11_ExaminationAndGrading.sql",
+          "tokens_estimated": 3570,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/07_Attendance.sql",
+          "tokens_estimated": 2446,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/12_AcademicRecordsAndGraduation.sql",
+          "tokens_estimated": 2081,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_Workflow_Audit_Notify.sql",
+          "tokens_estimated": 3157,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/13_FinanceBilling.sql",
+          "tokens_estimated": 4466,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/09_Advisory_Appointments_Graduation.sql",
+          "tokens_estimated": 2792,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/10_Integration_Hub.sql",
+          "tokens_estimated": 1360,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/14_SponsorshipAndScholarship.sql",
+          "tokens_estimated": 4447,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/15_AdvisoryAndAppointments.sql",
+          "tokens_estimated": 2478,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/StoredProcedures/usp_GenerateStudentNumber.sql",
+          "tokens_estimated": 1821,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/16_NotificationCenter.sql",
+          "tokens_estimated": 1388,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/UI-UX/SIS-UIUX-Architecture.md",
+          "tokens_estimated": 21438,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/17_WorkflowEngine.sql",
+          "tokens_estimated": 1826,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/11_Indexes_Performance.sql",
+          "tokens_estimated": 2242,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/18_AuditAndCompliance.sql",
+          "tokens_estimated": 1330,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/19_IntegrationHub.sql",
+          "tokens_estimated": 1696,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Indexes/20_Indexes.sql",
+          "tokens_estimated": 2200,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/21_Views.sql",
+          "tokens_estimated": 1756,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 22641,
+        "output_tokens_estimated": 135933,
+        "reads_count": 8,
+        "writes_count": 36,
+        "repeated_reads_blocked": 1,
+        "anatomy_lookups": 6
+      }
+    },
+    {
+      "id": "session-2026-06-23-1506",
+      "started": "2026-06-23T11:06:30.270Z",
+      "ended": "2026-06-23T11:19:46.615Z",
+      "reads": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 690,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2357,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4427,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 2872,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 4784,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 1919,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2412,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3180,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/memory.md",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 740,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2525,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2584,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4743,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 3077,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3408,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 2056,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 5125,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_AdmissionManagement.sql",
+          "tokens_estimated": 4102,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_Student_Domain.sql",
+          "tokens_estimated": 5483,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_StudentManagement.sql",
+          "tokens_estimated": 3421,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/07_FacultyManagement.sql",
+          "tokens_estimated": 1913,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_CourseRegistration.sql",
+          "tokens_estimated": 2425,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_Finance.sql",
+          "tokens_estimated": 6733,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/09_TimetableManagement.sql",
+          "tokens_estimated": 1778,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Docs/Frontend/FrontendArchitecture.md",
+          "tokens_estimated": 17130,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/10_AttendanceManagement.sql",
+          "tokens_estimated": 2330,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_Assessment_Grades.sql",
+          "tokens_estimated": 3866,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/11_ExaminationAndGrading.sql",
+          "tokens_estimated": 3570,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/07_Attendance.sql",
+          "tokens_estimated": 2446,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/12_AcademicRecordsAndGraduation.sql",
+          "tokens_estimated": 2081,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_Workflow_Audit_Notify.sql",
+          "tokens_estimated": 3157,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/13_FinanceBilling.sql",
+          "tokens_estimated": 4466,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/09_Advisory_Appointments_Graduation.sql",
+          "tokens_estimated": 2792,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/10_Integration_Hub.sql",
+          "tokens_estimated": 1360,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/14_SponsorshipAndScholarship.sql",
+          "tokens_estimated": 4447,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/15_AdvisoryAndAppointments.sql",
+          "tokens_estimated": 2478,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/StoredProcedures/usp_GenerateStudentNumber.sql",
+          "tokens_estimated": 1821,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/16_NotificationCenter.sql",
+          "tokens_estimated": 1388,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/UI-UX/SIS-UIUX-Architecture.md",
+          "tokens_estimated": 21438,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/17_WorkflowEngine.sql",
+          "tokens_estimated": 1826,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/11_Indexes_Performance.sql",
+          "tokens_estimated": 2242,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/18_AuditAndCompliance.sql",
+          "tokens_estimated": 1330,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/19_IntegrationHub.sql",
+          "tokens_estimated": 1696,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Indexes/20_Indexes.sql",
+          "tokens_estimated": 2200,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/21_Views.sql",
+          "tokens_estimated": 1756,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/22_StoredProcedures_Core.sql",
+          "tokens_estimated": 4696,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Migrations/001_InitialSchema.sql",
+          "tokens_estimated": 441,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/memory.md",
+          "tokens_estimated": 509,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 22641,
+        "output_tokens_estimated": 141579,
+        "reads_count": 9,
+        "writes_count": 39,
+        "repeated_reads_blocked": 1,
+        "anatomy_lookups": 6
+      }
+    },
+    {
+      "id": "session-2026-06-23-1506",
+      "started": "2026-06-23T11:06:30.270Z",
+      "ended": "2026-06-23T11:21:15.529Z",
+      "reads": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 690,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2357,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4427,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 2872,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 4784,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 1919,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2412,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3180,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/memory.md",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_Student_Domain.sql",
+          "tokens_estimated": 5118,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 740,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2525,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2584,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4743,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 3077,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3408,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 2056,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 5125,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_AdmissionManagement.sql",
+          "tokens_estimated": 4102,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_Student_Domain.sql",
+          "tokens_estimated": 5483,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_StudentManagement.sql",
+          "tokens_estimated": 3421,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/07_FacultyManagement.sql",
+          "tokens_estimated": 1913,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_CourseRegistration.sql",
+          "tokens_estimated": 2425,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_Finance.sql",
+          "tokens_estimated": 6733,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/09_TimetableManagement.sql",
+          "tokens_estimated": 1778,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Docs/Frontend/FrontendArchitecture.md",
+          "tokens_estimated": 17130,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/10_AttendanceManagement.sql",
+          "tokens_estimated": 2330,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_Assessment_Grades.sql",
+          "tokens_estimated": 3866,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/11_ExaminationAndGrading.sql",
+          "tokens_estimated": 3570,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/07_Attendance.sql",
+          "tokens_estimated": 2446,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/12_AcademicRecordsAndGraduation.sql",
+          "tokens_estimated": 2081,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_Workflow_Audit_Notify.sql",
+          "tokens_estimated": 3157,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/13_FinanceBilling.sql",
+          "tokens_estimated": 4466,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/09_Advisory_Appointments_Graduation.sql",
+          "tokens_estimated": 2792,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/10_Integration_Hub.sql",
+          "tokens_estimated": 1360,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/14_SponsorshipAndScholarship.sql",
+          "tokens_estimated": 4447,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/15_AdvisoryAndAppointments.sql",
+          "tokens_estimated": 2478,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/StoredProcedures/usp_GenerateStudentNumber.sql",
+          "tokens_estimated": 1821,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/16_NotificationCenter.sql",
+          "tokens_estimated": 1388,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/UI-UX/SIS-UIUX-Architecture.md",
+          "tokens_estimated": 21438,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/17_WorkflowEngine.sql",
+          "tokens_estimated": 1826,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/11_Indexes_Performance.sql",
+          "tokens_estimated": 2242,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/18_AuditAndCompliance.sql",
+          "tokens_estimated": 1330,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/19_IntegrationHub.sql",
+          "tokens_estimated": 1696,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Indexes/20_Indexes.sql",
+          "tokens_estimated": 2200,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/21_Views.sql",
+          "tokens_estimated": 1756,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/22_StoredProcedures_Core.sql",
+          "tokens_estimated": 4696,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Migrations/001_InitialSchema.sql",
+          "tokens_estimated": 441,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/memory.md",
+          "tokens_estimated": 509,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 27759,
+        "output_tokens_estimated": 141579,
+        "reads_count": 10,
+        "writes_count": 39,
+        "repeated_reads_blocked": 3,
+        "anatomy_lookups": 7
+      }
+    },
+    {
+      "id": "session-2026-06-23-1506",
+      "started": "2026-06-23T11:06:30.270Z",
+      "ended": "2026-06-23T11:22:00.315Z",
+      "reads": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 690,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2357,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4427,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 2872,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 4784,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 1919,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2412,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3180,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/memory.md",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_Student_Domain.sql",
+          "tokens_estimated": 5118,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_Workflow_Audit_Notify.sql",
+          "tokens_estimated": 2947,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/16_NotificationCenter.sql",
+          "tokens_estimated": 1296,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/18_AuditAndCompliance.sql",
+          "tokens_estimated": 1241,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_Finance.sql",
+          "tokens_estimated": 6284,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_Assessment_Grades.sql",
+          "tokens_estimated": 3609,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 740,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2525,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2584,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4743,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 3077,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3408,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 2056,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 5125,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_AdmissionManagement.sql",
+          "tokens_estimated": 4102,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_Student_Domain.sql",
+          "tokens_estimated": 5483,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_StudentManagement.sql",
+          "tokens_estimated": 3421,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/07_FacultyManagement.sql",
+          "tokens_estimated": 1913,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_CourseRegistration.sql",
+          "tokens_estimated": 2425,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_Finance.sql",
+          "tokens_estimated": 6733,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/09_TimetableManagement.sql",
+          "tokens_estimated": 1778,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Docs/Frontend/FrontendArchitecture.md",
+          "tokens_estimated": 17130,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/10_AttendanceManagement.sql",
+          "tokens_estimated": 2330,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_Assessment_Grades.sql",
+          "tokens_estimated": 3866,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/11_ExaminationAndGrading.sql",
+          "tokens_estimated": 3570,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/07_Attendance.sql",
+          "tokens_estimated": 2446,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/12_AcademicRecordsAndGraduation.sql",
+          "tokens_estimated": 2081,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_Workflow_Audit_Notify.sql",
+          "tokens_estimated": 3157,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/13_FinanceBilling.sql",
+          "tokens_estimated": 4466,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/09_Advisory_Appointments_Graduation.sql",
+          "tokens_estimated": 2792,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/10_Integration_Hub.sql",
+          "tokens_estimated": 1360,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/14_SponsorshipAndScholarship.sql",
+          "tokens_estimated": 4447,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/15_AdvisoryAndAppointments.sql",
+          "tokens_estimated": 2478,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/StoredProcedures/usp_GenerateStudentNumber.sql",
+          "tokens_estimated": 1821,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/16_NotificationCenter.sql",
+          "tokens_estimated": 1388,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/UI-UX/SIS-UIUX-Architecture.md",
+          "tokens_estimated": 21438,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/17_WorkflowEngine.sql",
+          "tokens_estimated": 1826,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/11_Indexes_Performance.sql",
+          "tokens_estimated": 2242,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/18_AuditAndCompliance.sql",
+          "tokens_estimated": 1330,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/19_IntegrationHub.sql",
+          "tokens_estimated": 1696,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Indexes/20_Indexes.sql",
+          "tokens_estimated": 2200,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/21_Views.sql",
+          "tokens_estimated": 1756,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/22_StoredProcedures_Core.sql",
+          "tokens_estimated": 4696,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Migrations/001_InitialSchema.sql",
+          "tokens_estimated": 441,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/memory.md",
+          "tokens_estimated": 509,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 43136,
+        "output_tokens_estimated": 141579,
+        "reads_count": 15,
+        "writes_count": 39,
+        "repeated_reads_blocked": 6,
+        "anatomy_lookups": 12
+      }
+    },
+    {
+      "id": "session-2026-06-23-1506",
+      "started": "2026-06-23T11:06:30.270Z",
+      "ended": "2026-06-23T11:22:11.019Z",
+      "reads": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 690,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2357,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4427,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 2872,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 4784,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 1919,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2412,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3180,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/memory.md",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_Student_Domain.sql",
+          "tokens_estimated": 5118,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_Workflow_Audit_Notify.sql",
+          "tokens_estimated": 2947,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/16_NotificationCenter.sql",
+          "tokens_estimated": 1296,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/18_AuditAndCompliance.sql",
+          "tokens_estimated": 1241,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_Finance.sql",
+          "tokens_estimated": 6284,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_Assessment_Grades.sql",
+          "tokens_estimated": 3609,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 740,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2525,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2584,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4743,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 3077,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3408,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 2056,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 5125,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_AdmissionManagement.sql",
+          "tokens_estimated": 4102,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_Student_Domain.sql",
+          "tokens_estimated": 5483,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_StudentManagement.sql",
+          "tokens_estimated": 3421,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/07_FacultyManagement.sql",
+          "tokens_estimated": 1913,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_CourseRegistration.sql",
+          "tokens_estimated": 2425,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_Finance.sql",
+          "tokens_estimated": 6733,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/09_TimetableManagement.sql",
+          "tokens_estimated": 1778,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Docs/Frontend/FrontendArchitecture.md",
+          "tokens_estimated": 17130,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/10_AttendanceManagement.sql",
+          "tokens_estimated": 2330,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_Assessment_Grades.sql",
+          "tokens_estimated": 3866,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/11_ExaminationAndGrading.sql",
+          "tokens_estimated": 3570,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/07_Attendance.sql",
+          "tokens_estimated": 2446,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/12_AcademicRecordsAndGraduation.sql",
+          "tokens_estimated": 2081,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_Workflow_Audit_Notify.sql",
+          "tokens_estimated": 3157,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/13_FinanceBilling.sql",
+          "tokens_estimated": 4466,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/09_Advisory_Appointments_Graduation.sql",
+          "tokens_estimated": 2792,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/10_Integration_Hub.sql",
+          "tokens_estimated": 1360,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/14_SponsorshipAndScholarship.sql",
+          "tokens_estimated": 4447,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/15_AdvisoryAndAppointments.sql",
+          "tokens_estimated": 2478,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/StoredProcedures/usp_GenerateStudentNumber.sql",
+          "tokens_estimated": 1821,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/16_NotificationCenter.sql",
+          "tokens_estimated": 1388,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/UI-UX/SIS-UIUX-Architecture.md",
+          "tokens_estimated": 21438,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/17_WorkflowEngine.sql",
+          "tokens_estimated": 1826,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/11_Indexes_Performance.sql",
+          "tokens_estimated": 2242,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/18_AuditAndCompliance.sql",
+          "tokens_estimated": 1330,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/19_IntegrationHub.sql",
+          "tokens_estimated": 1696,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Indexes/20_Indexes.sql",
+          "tokens_estimated": 2200,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/21_Views.sql",
+          "tokens_estimated": 1756,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/22_StoredProcedures_Core.sql",
+          "tokens_estimated": 4696,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Migrations/001_InitialSchema.sql",
+          "tokens_estimated": 441,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/memory.md",
+          "tokens_estimated": 509,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 43136,
+        "output_tokens_estimated": 141579,
+        "reads_count": 15,
+        "writes_count": 39,
+        "repeated_reads_blocked": 6,
+        "anatomy_lookups": 12
+      }
+    },
+    {
+      "id": "session-2026-06-23-1506",
+      "started": "2026-06-23T11:06:30.270Z",
+      "ended": "2026-06-23T11:22:22.279Z",
+      "reads": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 690,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2357,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4427,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 2872,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 4784,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 1919,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2412,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3180,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/memory.md",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_Student_Domain.sql",
+          "tokens_estimated": 5118,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_Workflow_Audit_Notify.sql",
+          "tokens_estimated": 2947,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/16_NotificationCenter.sql",
+          "tokens_estimated": 1296,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/18_AuditAndCompliance.sql",
+          "tokens_estimated": 1241,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_Finance.sql",
+          "tokens_estimated": 6284,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_Assessment_Grades.sql",
+          "tokens_estimated": 3609,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/13_FinanceBilling.sql",
+          "tokens_estimated": 4168,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 740,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2525,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2584,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4743,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 3077,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3408,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 2056,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 5125,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_AdmissionManagement.sql",
+          "tokens_estimated": 4102,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_Student_Domain.sql",
+          "tokens_estimated": 5483,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_StudentManagement.sql",
+          "tokens_estimated": 3421,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/07_FacultyManagement.sql",
+          "tokens_estimated": 1913,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_CourseRegistration.sql",
+          "tokens_estimated": 2425,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_Finance.sql",
+          "tokens_estimated": 6733,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/09_TimetableManagement.sql",
+          "tokens_estimated": 1778,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Docs/Frontend/FrontendArchitecture.md",
+          "tokens_estimated": 17130,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/10_AttendanceManagement.sql",
+          "tokens_estimated": 2330,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_Assessment_Grades.sql",
+          "tokens_estimated": 3866,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/11_ExaminationAndGrading.sql",
+          "tokens_estimated": 3570,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/07_Attendance.sql",
+          "tokens_estimated": 2446,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/12_AcademicRecordsAndGraduation.sql",
+          "tokens_estimated": 2081,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_Workflow_Audit_Notify.sql",
+          "tokens_estimated": 3157,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/13_FinanceBilling.sql",
+          "tokens_estimated": 4466,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/09_Advisory_Appointments_Graduation.sql",
+          "tokens_estimated": 2792,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/10_Integration_Hub.sql",
+          "tokens_estimated": 1360,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/14_SponsorshipAndScholarship.sql",
+          "tokens_estimated": 4447,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/15_AdvisoryAndAppointments.sql",
+          "tokens_estimated": 2478,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/StoredProcedures/usp_GenerateStudentNumber.sql",
+          "tokens_estimated": 1821,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/16_NotificationCenter.sql",
+          "tokens_estimated": 1388,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/UI-UX/SIS-UIUX-Architecture.md",
+          "tokens_estimated": 21438,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/17_WorkflowEngine.sql",
+          "tokens_estimated": 1826,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/11_Indexes_Performance.sql",
+          "tokens_estimated": 2242,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/18_AuditAndCompliance.sql",
+          "tokens_estimated": 1330,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/19_IntegrationHub.sql",
+          "tokens_estimated": 1696,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Indexes/20_Indexes.sql",
+          "tokens_estimated": 2200,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/21_Views.sql",
+          "tokens_estimated": 1756,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/22_StoredProcedures_Core.sql",
+          "tokens_estimated": 4696,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Migrations/001_InitialSchema.sql",
+          "tokens_estimated": 441,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/memory.md",
+          "tokens_estimated": 509,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2749,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 47304,
+        "output_tokens_estimated": 144328,
+        "reads_count": 16,
+        "writes_count": 40,
+        "repeated_reads_blocked": 6,
+        "anatomy_lookups": 13
+      }
+    },
+    {
+      "id": "session-2026-06-23-1506",
+      "started": "2026-06-23T11:06:30.270Z",
+      "ended": "2026-06-23T11:22:53.377Z",
+      "reads": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 690,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2357,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4427,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 2872,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 4784,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 1919,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2412,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3180,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/memory.md",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_Student_Domain.sql",
+          "tokens_estimated": 5118,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_Workflow_Audit_Notify.sql",
+          "tokens_estimated": 2947,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/16_NotificationCenter.sql",
+          "tokens_estimated": 1296,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/18_AuditAndCompliance.sql",
+          "tokens_estimated": 1241,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_Finance.sql",
+          "tokens_estimated": 6284,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_Assessment_Grades.sql",
+          "tokens_estimated": 3609,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/13_FinanceBilling.sql",
+          "tokens_estimated": 4168,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 740,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2525,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2584,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4743,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 3077,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3408,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 2056,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 5125,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_AdmissionManagement.sql",
+          "tokens_estimated": 4102,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_Student_Domain.sql",
+          "tokens_estimated": 5483,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_StudentManagement.sql",
+          "tokens_estimated": 3421,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/07_FacultyManagement.sql",
+          "tokens_estimated": 1913,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_CourseRegistration.sql",
+          "tokens_estimated": 2425,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_Finance.sql",
+          "tokens_estimated": 6733,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/09_TimetableManagement.sql",
+          "tokens_estimated": 1778,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Docs/Frontend/FrontendArchitecture.md",
+          "tokens_estimated": 17130,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/10_AttendanceManagement.sql",
+          "tokens_estimated": 2330,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_Assessment_Grades.sql",
+          "tokens_estimated": 3866,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/11_ExaminationAndGrading.sql",
+          "tokens_estimated": 3570,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/07_Attendance.sql",
+          "tokens_estimated": 2446,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/12_AcademicRecordsAndGraduation.sql",
+          "tokens_estimated": 2081,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_Workflow_Audit_Notify.sql",
+          "tokens_estimated": 3157,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/13_FinanceBilling.sql",
+          "tokens_estimated": 4466,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/09_Advisory_Appointments_Graduation.sql",
+          "tokens_estimated": 2792,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/10_Integration_Hub.sql",
+          "tokens_estimated": 1360,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/14_SponsorshipAndScholarship.sql",
+          "tokens_estimated": 4447,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/15_AdvisoryAndAppointments.sql",
+          "tokens_estimated": 2478,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/StoredProcedures/usp_GenerateStudentNumber.sql",
+          "tokens_estimated": 1821,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/16_NotificationCenter.sql",
+          "tokens_estimated": 1388,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/UI-UX/SIS-UIUX-Architecture.md",
+          "tokens_estimated": 21438,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/17_WorkflowEngine.sql",
+          "tokens_estimated": 1826,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/11_Indexes_Performance.sql",
+          "tokens_estimated": 2242,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/18_AuditAndCompliance.sql",
+          "tokens_estimated": 1330,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/19_IntegrationHub.sql",
+          "tokens_estimated": 1696,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Indexes/20_Indexes.sql",
+          "tokens_estimated": 2200,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/21_Views.sql",
+          "tokens_estimated": 1756,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/22_StoredProcedures_Core.sql",
+          "tokens_estimated": 4696,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Migrations/001_InitialSchema.sql",
+          "tokens_estimated": 441,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/memory.md",
+          "tokens_estimated": 509,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2749,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 47304,
+        "output_tokens_estimated": 144328,
+        "reads_count": 16,
+        "writes_count": 40,
+        "repeated_reads_blocked": 6,
+        "anatomy_lookups": 13
+      }
+    },
+    {
+      "id": "session-2026-06-23-1506",
+      "started": "2026-06-23T11:06:30.270Z",
+      "ended": "2026-06-23T11:23:47.389Z",
+      "reads": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 690,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2357,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4427,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 2872,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 4784,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 1919,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2412,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3180,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/memory.md",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_Student_Domain.sql",
+          "tokens_estimated": 5118,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_Workflow_Audit_Notify.sql",
+          "tokens_estimated": 2947,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/16_NotificationCenter.sql",
+          "tokens_estimated": 1296,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/18_AuditAndCompliance.sql",
+          "tokens_estimated": 1241,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_Finance.sql",
+          "tokens_estimated": 6284,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_Assessment_Grades.sql",
+          "tokens_estimated": 3609,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/13_FinanceBilling.sql",
+          "tokens_estimated": 4168,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 740,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2525,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2584,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4743,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 3077,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3408,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 2056,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 5125,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_AdmissionManagement.sql",
+          "tokens_estimated": 4102,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_Student_Domain.sql",
+          "tokens_estimated": 5483,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_StudentManagement.sql",
+          "tokens_estimated": 3421,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/07_FacultyManagement.sql",
+          "tokens_estimated": 1913,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_CourseRegistration.sql",
+          "tokens_estimated": 2425,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_Finance.sql",
+          "tokens_estimated": 6733,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/09_TimetableManagement.sql",
+          "tokens_estimated": 1778,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Docs/Frontend/FrontendArchitecture.md",
+          "tokens_estimated": 17130,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/10_AttendanceManagement.sql",
+          "tokens_estimated": 2330,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_Assessment_Grades.sql",
+          "tokens_estimated": 3866,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/11_ExaminationAndGrading.sql",
+          "tokens_estimated": 3570,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/07_Attendance.sql",
+          "tokens_estimated": 2446,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/12_AcademicRecordsAndGraduation.sql",
+          "tokens_estimated": 2081,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_Workflow_Audit_Notify.sql",
+          "tokens_estimated": 3157,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/13_FinanceBilling.sql",
+          "tokens_estimated": 4466,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/09_Advisory_Appointments_Graduation.sql",
+          "tokens_estimated": 2792,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/10_Integration_Hub.sql",
+          "tokens_estimated": 1360,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/14_SponsorshipAndScholarship.sql",
+          "tokens_estimated": 4447,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/15_AdvisoryAndAppointments.sql",
+          "tokens_estimated": 2478,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/StoredProcedures/usp_GenerateStudentNumber.sql",
+          "tokens_estimated": 1821,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/16_NotificationCenter.sql",
+          "tokens_estimated": 1388,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/UI-UX/SIS-UIUX-Architecture.md",
+          "tokens_estimated": 21438,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/17_WorkflowEngine.sql",
+          "tokens_estimated": 1826,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/11_Indexes_Performance.sql",
+          "tokens_estimated": 2242,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/18_AuditAndCompliance.sql",
+          "tokens_estimated": 1330,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/19_IntegrationHub.sql",
+          "tokens_estimated": 1696,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Indexes/20_Indexes.sql",
+          "tokens_estimated": 2200,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/21_Views.sql",
+          "tokens_estimated": 1756,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/22_StoredProcedures_Core.sql",
+          "tokens_estimated": 4696,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Migrations/001_InitialSchema.sql",
+          "tokens_estimated": 441,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/memory.md",
+          "tokens_estimated": 509,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2749,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 4707,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 47304,
+        "output_tokens_estimated": 149035,
+        "reads_count": 16,
+        "writes_count": 41,
+        "repeated_reads_blocked": 6,
+        "anatomy_lookups": 13
+      }
+    },
+    {
+      "id": "session-2026-06-23-1506",
+      "started": "2026-06-23T11:06:30.270Z",
+      "ended": "2026-06-23T11:24:39.527Z",
+      "reads": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 690,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2357,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4427,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 2872,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 4784,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 1919,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2412,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3180,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/memory.md",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_Student_Domain.sql",
+          "tokens_estimated": 5118,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_Workflow_Audit_Notify.sql",
+          "tokens_estimated": 2947,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/16_NotificationCenter.sql",
+          "tokens_estimated": 1296,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/18_AuditAndCompliance.sql",
+          "tokens_estimated": 1241,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_Finance.sql",
+          "tokens_estimated": 6284,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_Assessment_Grades.sql",
+          "tokens_estimated": 3609,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/13_FinanceBilling.sql",
+          "tokens_estimated": 4168,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 740,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2525,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2584,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4743,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 3077,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3408,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 2056,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 5125,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_AdmissionManagement.sql",
+          "tokens_estimated": 4102,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_Student_Domain.sql",
+          "tokens_estimated": 5483,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_StudentManagement.sql",
+          "tokens_estimated": 3421,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/07_FacultyManagement.sql",
+          "tokens_estimated": 1913,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_CourseRegistration.sql",
+          "tokens_estimated": 2425,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_Finance.sql",
+          "tokens_estimated": 6733,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/09_TimetableManagement.sql",
+          "tokens_estimated": 1778,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Docs/Frontend/FrontendArchitecture.md",
+          "tokens_estimated": 17130,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/10_AttendanceManagement.sql",
+          "tokens_estimated": 2330,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_Assessment_Grades.sql",
+          "tokens_estimated": 3866,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/11_ExaminationAndGrading.sql",
+          "tokens_estimated": 3570,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/07_Attendance.sql",
+          "tokens_estimated": 2446,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/12_AcademicRecordsAndGraduation.sql",
+          "tokens_estimated": 2081,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_Workflow_Audit_Notify.sql",
+          "tokens_estimated": 3157,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/13_FinanceBilling.sql",
+          "tokens_estimated": 4466,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/09_Advisory_Appointments_Graduation.sql",
+          "tokens_estimated": 2792,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/10_Integration_Hub.sql",
+          "tokens_estimated": 1360,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/14_SponsorshipAndScholarship.sql",
+          "tokens_estimated": 4447,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/15_AdvisoryAndAppointments.sql",
+          "tokens_estimated": 2478,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/StoredProcedures/usp_GenerateStudentNumber.sql",
+          "tokens_estimated": 1821,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/16_NotificationCenter.sql",
+          "tokens_estimated": 1388,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/UI-UX/SIS-UIUX-Architecture.md",
+          "tokens_estimated": 21438,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/17_WorkflowEngine.sql",
+          "tokens_estimated": 1826,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/11_Indexes_Performance.sql",
+          "tokens_estimated": 2242,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/18_AuditAndCompliance.sql",
+          "tokens_estimated": 1330,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/19_IntegrationHub.sql",
+          "tokens_estimated": 1696,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Indexes/20_Indexes.sql",
+          "tokens_estimated": 2200,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/21_Views.sql",
+          "tokens_estimated": 1756,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/22_StoredProcedures_Core.sql",
+          "tokens_estimated": 4696,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Migrations/001_InitialSchema.sql",
+          "tokens_estimated": 441,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/memory.md",
+          "tokens_estimated": 509,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2749,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 4707,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 5643,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 47304,
+        "output_tokens_estimated": 154678,
+        "reads_count": 16,
+        "writes_count": 42,
+        "repeated_reads_blocked": 6,
+        "anatomy_lookups": 13
+      }
+    },
+    {
+      "id": "session-2026-06-23-1506",
+      "started": "2026-06-23T11:06:30.270Z",
+      "ended": "2026-06-23T11:24:56.713Z",
+      "reads": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 690,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2357,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4427,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 2872,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 4784,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 1919,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2412,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3180,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/memory.md",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_Student_Domain.sql",
+          "tokens_estimated": 5118,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_Workflow_Audit_Notify.sql",
+          "tokens_estimated": 2947,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/16_NotificationCenter.sql",
+          "tokens_estimated": 1296,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/18_AuditAndCompliance.sql",
+          "tokens_estimated": 1241,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_Finance.sql",
+          "tokens_estimated": 6284,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_Assessment_Grades.sql",
+          "tokens_estimated": 3609,
+          "was_repeated": true,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/13_FinanceBilling.sql",
+          "tokens_estimated": 4168,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/00_DatabaseSetup.sql",
+          "tokens_estimated": 740,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_LookupTables.sql",
+          "tokens_estimated": 2525,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2584,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_SystemAdministration.sql",
+          "tokens_estimated": 4743,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 3077,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_AcademicStructure.sql",
+          "tokens_estimated": 3408,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_CurriculumManagement.sql",
+          "tokens_estimated": 2056,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 5125,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_AdmissionManagement.sql",
+          "tokens_estimated": 4102,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/04_Student_Domain.sql",
+          "tokens_estimated": 5483,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_StudentManagement.sql",
+          "tokens_estimated": 3421,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/07_FacultyManagement.sql",
+          "tokens_estimated": 1913,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_CourseRegistration.sql",
+          "tokens_estimated": 2425,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/05_Finance.sql",
+          "tokens_estimated": 6733,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/09_TimetableManagement.sql",
+          "tokens_estimated": 1778,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Docs/Frontend/FrontendArchitecture.md",
+          "tokens_estimated": 17130,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/10_AttendanceManagement.sql",
+          "tokens_estimated": 2330,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/06_Assessment_Grades.sql",
+          "tokens_estimated": 3866,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/11_ExaminationAndGrading.sql",
+          "tokens_estimated": 3570,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/07_Attendance.sql",
+          "tokens_estimated": 2446,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/12_AcademicRecordsAndGraduation.sql",
+          "tokens_estimated": 2081,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/08_Workflow_Audit_Notify.sql",
+          "tokens_estimated": 3157,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/13_FinanceBilling.sql",
+          "tokens_estimated": 4466,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/09_Advisory_Appointments_Graduation.sql",
+          "tokens_estimated": 2792,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/10_Integration_Hub.sql",
+          "tokens_estimated": 1360,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/14_SponsorshipAndScholarship.sql",
+          "tokens_estimated": 4447,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/15_AdvisoryAndAppointments.sql",
+          "tokens_estimated": 2478,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/StoredProcedures/usp_GenerateStudentNumber.sql",
+          "tokens_estimated": 1821,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/16_NotificationCenter.sql",
+          "tokens_estimated": 1388,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/UI-UX/SIS-UIUX-Architecture.md",
+          "tokens_estimated": 21438,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/17_WorkflowEngine.sql",
+          "tokens_estimated": 1826,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/11_Indexes_Performance.sql",
+          "tokens_estimated": 2242,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/18_AuditAndCompliance.sql",
+          "tokens_estimated": 1330,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/19_IntegrationHub.sql",
+          "tokens_estimated": 1696,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Indexes/20_Indexes.sql",
+          "tokens_estimated": 2200,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/21_Views.sql",
+          "tokens_estimated": 1756,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/22_StoredProcedures_Core.sql",
+          "tokens_estimated": 4696,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Migrations/001_InitialSchema.sql",
+          "tokens_estimated": 441,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/memory.md",
+          "tokens_estimated": 509,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/01_Schemas_And_Lookups.sql",
+          "tokens_estimated": 2749,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/02_System_Security.sql",
+          "tokens_estimated": 4707,
+          "action": "create"
+        },
+        {
+          "file": "D:/Vibecoding porjects/Claude/SIS-VB/Database/Schema/03_Academic_Structure.sql",
+          "tokens_estimated": 5643,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 47304,
+        "output_tokens_estimated": 154678,
+        "reads_count": 16,
+        "writes_count": 42,
+        "repeated_reads_blocked": 6,
+        "anatomy_lookups": 13
+      }
+    }
+  ],
+  "daemon_usage": [],
+  "waste_flags": [],
+  "optimization_report": {
+    "last_generated": null,
+    "patterns": []
+  }
+}

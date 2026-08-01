@@ -1,0 +1,155 @@
+/**
+ * SIS Design Tokens
+ * Single source of truth for colors, spacing, typography, radii, shadows.
+ * Consumed by global.css, Bootstrap overrides, and component styles.
+ */
+
+:root {
+  /* ---------- Brand & semantic colors ---------- */
+  --sis-primary: #1e3a5f;
+  --sis-primary-dark: #152a45;
+  --sis-primary-light: #2e4a6f;
+  --sis-secondary: #c8922a;
+  --sis-secondary-light: #dcae4d;
+
+  --sis-success: #28a745;
+  --sis-warning: #ffc107;
+  --sis-danger: #dc3545;
+  --sis-info: #17a2b8;
+
+  /* Soft tint backgrounds for badges / alerts / icon badges — rgba (not pale
+     hex) so the tint density can be tuned in one place across light+dark. */
+  --sis-success-soft: rgba(40, 167, 69, 0.22);
+  --sis-warning-soft: rgba(255, 193, 7, 0.3);
+  --sis-danger-soft: rgba(220, 53, 69, 0.2);
+  --sis-info-soft: rgba(23, 162, 184, 0.2);
+  --sis-primary-soft: rgba(30, 58, 95, 0.16);
+
+  /* ---------- Surfaces & text ---------- */
+  --sis-bg: #f8f9fa;
+  --sis-surface: #ffffff;
+  --sis-border: #e5e7eb;
+  --sis-border-strong: #d1d5db;
+  --sis-text: #212529;
+  --sis-text-muted: #6c757d;
+  --sis-text-inverse: #ffffff;
+
+  /* ---------- Sidebar ---------- */
+  --sis-sidebar-bg: #1e3a5f;
+  --sis-sidebar-text: #ffffff;
+  --sis-sidebar-text-muted: #a9b8cc;
+  --sis-sidebar-hover: #2e4a6f;
+  --sis-sidebar-active: #c8922a;
+  --sis-navbar-bg: #ffffff;
+
+  /* ---------- Layout dimensions ---------- */
+  --sis-navbar-height: 64px;
+  --sis-sidebar-width: 240px;
+  --sis-sidebar-width-collapsed: 60px;
+  --sis-content-max-width: 1600px;
+
+  /* ---------- Spacing scale (4px base) ---------- */
+  --sis-space-1: 0.25rem;
+  --sis-space-2: 0.5rem;
+  --sis-space-3: 0.75rem;
+  --sis-space-4: 1rem;
+  --sis-space-5: 1.5rem;
+  --sis-space-6: 2rem;
+  --sis-space-8: 3rem;
+
+  /* ---------- Typography ---------- */
+  --sis-font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --sis-font-size-xs: 0.75rem;
+  --sis-font-size-sm: 0.8125rem;
+  --sis-font-size-base: 0.875rem;
+  --sis-font-size-md: 1rem;
+  --sis-font-size-lg: 1.125rem;
+  --sis-font-size-xl: 1.375rem;
+  --sis-font-size-2xl: 1.75rem;
+  --sis-font-weight-normal: 400;
+  --sis-font-weight-medium: 500;
+  --sis-font-weight-semibold: 600;
+  --sis-font-weight-bold: 700;
+  --sis-line-height-base: 1.5;
+
+  /* ---------- Radius ---------- */
+  --sis-radius-sm: 0.25rem;
+  --sis-radius: 0.375rem;
+  --sis-radius-md: 0.5rem;
+  --sis-radius-lg: 0.75rem;
+  --sis-radius-pill: 50rem;
+
+  /* ---------- Shadows ---------- */
+  --sis-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --sis-shadow-card: 0 1px 3px rgba(16, 24, 40, 0.1), 0 1px 2px rgba(16, 24, 40, 0.06);
+  --sis-shadow-hover: 0 4px 12px rgba(16, 24, 40, 0.12);
+  --sis-shadow-dropdown: 0 8px 24px rgba(16, 24, 40, 0.16);
+
+  /* ---------- Z-index scale ---------- */
+  --sis-z-navbar: 1030;
+  --sis-z-sidebar: 1035;
+  --sis-z-backdrop: 1040;
+  --sis-z-modal: 1050;
+  --sis-z-toast: 1080;
+
+  /* ---------- Motion ---------- */
+  --sis-transition-fast: 120ms ease;
+  --sis-transition: 200ms ease;
+
+  /* ---------- Bootstrap variable overrides ---------- */
+  --bs-primary: var(--sis-primary);
+  --bs-primary-rgb: 30, 58, 95;
+  --bs-secondary: var(--sis-secondary);
+  --bs-secondary-rgb: 200, 146, 42;
+  --bs-success: var(--sis-success);
+  --bs-warning: var(--sis-warning);
+  --bs-danger: var(--sis-danger);
+  --bs-info: var(--sis-info);
+  --bs-body-bg: var(--sis-bg);
+  --bs-body-color: var(--sis-text);
+  --bs-body-font-family: var(--sis-font-sans);
+  --bs-body-font-size: var(--sis-font-size-base);
+  --bs-border-color: var(--sis-border);
+  --bs-link-color: var(--sis-primary);
+  --bs-link-hover-color: var(--sis-primary-dark);
+}
+
+/**
+ * Dark mode — overrides only the surface/text/border tokens (and the
+ * pastel "-soft" badge tints, which need to become translucent rather than
+ * near-white to stay legible on a dark surface). Brand tokens (primary,
+ * secondary, sidebar) are intentionally untouched: those come from the
+ * institution's live branding (useOrgTheme.js) and already work on dark
+ * surfaces since they're deliberately saturated, not pastel.
+ * `--bs-*` tokens above all resolve via var(--sis-*), so they pick up these
+ * overrides automatically without being redeclared here.
+ */
+:root[data-theme='dark'] {
+  --sis-bg: #0f1115;
+  --sis-surface: #171a21;
+  --sis-border: #2a2e37;
+  --sis-border-strong: #3a3f4b;
+  --sis-text: #e5e7eb;
+  --sis-text-muted: #9aa1ac;
+  --sis-navbar-bg: #171a21;
+
+  /* --bs-link-color inherits into every default-styled Bootstrap link/nav
+     control (e.g. .nav-tabs .nav-link, which every tabbed page in the app
+     uses) via --bs-nav-link-color: var(--bs-link-color). The light-mode
+     value (--sis-primary, a dark navy) is unreadable on the dark surface
+     below, so dark mode needs its own legible pair instead of inheriting
+     the light-mode brand navy. */
+  --bs-link-color: var(--sis-text);
+  --bs-link-hover-color: var(--sis-secondary-light);
+
+  --sis-success-soft: rgba(40, 167, 69, 0.3);
+  --sis-warning-soft: rgba(255, 193, 7, 0.3);
+  --sis-danger-soft: rgba(220, 53, 69, 0.3);
+  --sis-info-soft: rgba(23, 162, 184, 0.3);
+  --sis-primary-soft: rgba(255, 255, 255, 0.14);
+
+  --sis-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --sis-shadow-card: 0 1px 3px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --sis-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --sis-shadow-dropdown: 0 8px 24px rgba(0, 0, 0, 0.55);
+}

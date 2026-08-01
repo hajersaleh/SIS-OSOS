@@ -1,0 +1,903 @@
+/* Program detail drawer, multi-step application modal, and voice-agent
+   widget for the public admissions portal — same design language as
+   AdmissionsPortalPage.css (Fraunces/Outfit, navy+gold), scoped separately
+   since these are overlay surfaces rather than page sections. */
+
+/* ---------------- Shared overlay ---------------- */
+
+.sis-portal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(10, 12, 17, 0.6);
+  backdrop-filter: blur(4px);
+  animation: sisPortalFadeIn 0.25s ease-out both;
+}
+
+@keyframes sisPortalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ---------------- Program detail drawer ---------------- */
+
+.sis-portal-drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  inset-inline-end: 0;
+  z-index: 201;
+  width: min(560px, 100vw);
+  background: #fffdf8;
+  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.25);
+  overflow-y: auto;
+  animation: sisPortalSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  font-family: 'Outfit', sans-serif;
+  color: #14181f;
+}
+[dir='rtl'] .sis-portal-drawer {
+  animation-name: sisPortalSlideInRtl;
+}
+@keyframes sisPortalSlideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes sisPortalSlideInRtl {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+.sis-portal-drawer-head {
+  position: relative;
+  padding: 40px 36px 28px;
+  background: linear-gradient(135deg, var(--sis-primary, #1e3a5f), var(--sis-primary-dark, #152a45));
+  color: #fff;
+}
+.sis-portal-drawer-close {
+  position: absolute;
+  top: 20px;
+  inset-inline-end: 20px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.sis-portal-drawer-close:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+.sis-portal-drawer-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sis-secondary-light, #dcae4d);
+  margin-bottom: 12px;
+}
+.sis-portal-drawer-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.9rem;
+  font-weight: 520;
+  line-height: 1.15;
+  margin: 0 0 10px;
+}
+.sis-portal-drawer-meta {
+  display: flex;
+  gap: 18px;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.7);
+  flex-wrap: wrap;
+}
+
+.sis-portal-drawer-body {
+  padding: 32px 36px 100px;
+}
+.sis-portal-drawer-section {
+  margin-bottom: 30px;
+}
+.sis-portal-drawer-section h4 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--sis-primary, #1e3a5f);
+  margin-bottom: 10px;
+}
+.sis-portal-drawer-section p {
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: #423c31;
+}
+.sis-portal-doc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sis-portal-doc-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: #423c31;
+  line-height: 1.5;
+}
+.sis-portal-doc-list svg {
+  color: var(--sis-secondary, #c8922a);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.sis-portal-req-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sis-portal-req-list li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.88rem;
+  color: #423c31;
+  line-height: 1.5;
+}
+.sis-portal-req-badge {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.sis-portal-req-badge.mandatory {
+  background: #fbe4e2;
+  color: #a13a2f;
+}
+.sis-portal-req-badge.optional {
+  background: #e9eef4;
+  color: #3c5878;
+}
+
+.sis-portal-drawer-footer {
+  position: sticky;
+  bottom: 0;
+  padding: 20px 36px;
+  background: rgba(255, 253, 248, 0.92);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid #ede4d0;
+}
+
+/* ---------------- Application modal (multi-step) ---------------- */
+
+.sis-portal-app-modal {
+  position: fixed;
+  top: 50%;
+  /* Physical `left`, not `inset-inline-start`: this modal is symmetrically
+     centered in both directions, but `transform: translateX()` never flips
+     for RTL (transforms have no logical equivalent), so pairing a logical
+     inset with it double-shifted the modal off-center under dir="rtl". */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 201;
+  width: min(640px, 94vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fffdf8;
+  border-radius: 22px;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.35);
+  animation: sisPortalPopIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  font-family: 'Outfit', sans-serif;
+  color: #14181f;
+}
+@keyframes sisPortalPopIn {
+  from { opacity: 0; transform: translate(-50%, -46%) scale(0.97); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+.sis-portal-app-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 32px 0;
+}
+.sis-portal-app-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: #f1ebdd;
+  color: #423c31;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.sis-portal-app-close:hover {
+  background: #e6dcc4;
+}
+
+.sis-portal-steps {
+  display: flex;
+  gap: 6px;
+  padding: 18px 32px 0;
+}
+.sis-portal-step-dot {
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: #ede4d0;
+  overflow: hidden;
+}
+.sis-portal-step-dot > span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--sis-primary, #1e3a5f), var(--sis-secondary, #c8922a));
+  transition: width 0.4s ease;
+}
+.sis-portal-step-dot.is-done > span,
+.sis-portal-step-dot.is-active > span {
+  width: 100%;
+}
+
+.sis-portal-app-body {
+  padding: 26px 32px 8px;
+}
+.sis-portal-app-eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sis-secondary, #c8922a);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.sis-portal-app-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem;
+  font-weight: 540;
+  color: var(--sis-primary, #1e3a5f);
+  margin-bottom: 6px;
+}
+.sis-portal-app-sub {
+  font-size: 0.86rem;
+  color: #7a7061;
+  margin-bottom: 26px;
+  line-height: 1.55;
+}
+
+.sis-portal-field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.sis-portal-field-grid.full,
+.sis-portal-field {
+  grid-column: 1 / -1;
+}
+@media (max-width: 560px) {
+  .sis-portal-field-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sis-portal-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #423c31;
+  margin-bottom: 6px;
+}
+.sis-portal-input,
+.sis-portal-select,
+.sis-portal-textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid #e2d8c2;
+  background: #fff;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  color: #14181f;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.sis-portal-input:focus,
+.sis-portal-select:focus,
+.sis-portal-textarea:focus {
+  outline: none;
+  border-color: var(--sis-secondary, #c8922a);
+  box-shadow: 0 0 0 3px rgba(var(--bs-secondary-rgb, 200, 146, 42), 0.15);
+}
+.sis-portal-input.is-invalid,
+.sis-portal-select.is-invalid {
+  border-color: #d9534f;
+}
+.sis-portal-error {
+  font-size: 0.74rem;
+  color: #c0392b;
+  margin-top: 4px;
+}
+
+.sis-portal-otp-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.sis-portal-otp-input {
+  flex: 1;
+  text-align: center;
+  font-size: 1.4rem;
+  letter-spacing: 0.35em;
+  font-weight: 600;
+  padding: 14px;
+}
+.sis-portal-otp-hint {
+  font-size: 0.82rem;
+  color: #7a7061;
+  margin-bottom: 22px;
+}
+.sis-portal-otp-resend {
+  background: none;
+  border: none;
+  color: var(--sis-primary, #1e3a5f);
+  font-weight: 600;
+  font-size: 0.82rem;
+  cursor: pointer;
+  padding: 0;
+}
+.sis-portal-otp-resend:disabled {
+  color: #b3a98f;
+  cursor: not-allowed;
+}
+
+.sis-portal-doc-upload {
+  border: 1.5px dashed #d9cba3;
+  border-radius: 14px;
+  padding: 22px;
+  text-align: center;
+  margin-bottom: 18px;
+  background: #fbf7ee;
+}
+.sis-portal-doc-upload input[type='file'] {
+  display: none;
+}
+.sis-portal-doc-upload label {
+  cursor: pointer;
+  font-size: 0.86rem;
+  color: var(--sis-primary, #1e3a5f);
+  font-weight: 600;
+}
+
+.sis-portal-doc-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #ede4d0;
+  margin-bottom: 8px;
+  font-size: 0.86rem;
+}
+.sis-portal-doc-item-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--sis-secondary-soft, rgba(200, 146, 42, 0.14));
+  color: var(--sis-secondary, #c8922a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.sis-portal-doc-item-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sis-portal-doc-item-status {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.sis-portal-doc-item-status.done { color: #2f9e44; }
+.sis-portal-doc-item-status.pending { color: #b3a98f; }
+
+.sis-portal-app-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 32px 30px;
+}
+
+.sis-portal-btn-modal {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+.sis-portal-btn-modal-primary {
+  background: linear-gradient(135deg, var(--sis-primary, #1e3a5f), var(--sis-primary-dark, #152a45));
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(30, 58, 95, 0.28);
+}
+.sis-portal-btn-modal-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+.sis-portal-btn-modal-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.sis-portal-btn-modal-text {
+  background: none;
+  border: none;
+  color: #7a7061;
+  font-weight: 600;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+.sis-portal-btn-modal-text:hover {
+  color: var(--sis-primary, #1e3a5f);
+}
+
+.sis-portal-success {
+  text-align: center;
+  padding: 20px 10px 10px;
+}
+.sis-portal-success-icon {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: rgba(47, 158, 68, 0.12);
+  color: #2f9e44;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  animation: sisPortalPopIn 0.4s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.sis-portal-success-number {
+  display: inline-block;
+  font-family: 'Fraunces', serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--sis-primary, #1e3a5f);
+  background: #f1ebdd;
+  padding: 8px 20px;
+  border-radius: 999px;
+  margin: 14px 0 24px;
+  letter-spacing: 0.02em;
+}
+
+/* ---------------- Status check + offer response ---------------- */
+
+.sis-portal-status-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+}
+.sis-portal-status-badge.tone-neutral { background: #f1ebdd; color: #7a7061; }
+.sis-portal-status-badge.tone-info { background: rgba(30, 58, 95, 0.1); color: var(--sis-primary, #1e3a5f); }
+.sis-portal-status-badge.tone-success { background: rgba(47, 158, 68, 0.14); color: #2f9e44; }
+.sis-portal-status-badge.tone-warning { background: rgba(200, 146, 42, 0.16); color: #a5741f; }
+.sis-portal-status-badge.tone-danger { background: rgba(217, 83, 79, 0.12); color: #c0392b; }
+
+.sis-portal-status-timeline {
+  border-top: 1px solid #ede4d0;
+  border-bottom: 1px solid #ede4d0;
+  padding: 14px 0;
+  margin-bottom: 6px;
+}
+.sis-portal-status-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  padding: 6px 0;
+}
+.sis-portal-status-row span:first-child { color: #7a7061; }
+.sis-portal-status-row span:last-child { color: #14181f; font-weight: 600; }
+
+.sis-portal-offer-card {
+  margin-top: 24px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: #fbf7ee;
+  border: 1px solid #ede4d0;
+}
+.sis-portal-offer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #7a7061;
+  margin-bottom: 10px;
+}
+.sis-portal-offer-head .sis-portal-status-badge {
+  margin-bottom: 0;
+}
+.sis-portal-offer-program {
+  font-family: 'Fraunces', serif;
+  font-size: 1.1rem;
+  font-weight: 560;
+  color: var(--sis-primary, #1e3a5f);
+  margin-bottom: 6px;
+}
+.sis-portal-offer-expiry {
+  font-size: 0.82rem;
+  color: #a5741f;
+  margin-bottom: 6px;
+}
+.sis-portal-offer-notes {
+  font-size: 0.84rem;
+  color: #423c31;
+  line-height: 1.6;
+  margin-bottom: 6px;
+}
+.sis-portal-offer-message {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #2f9e44;
+  margin: 10px 0;
+}
+.sis-portal-offer-followup {
+  font-size: 0.82rem;
+  color: #7a7061;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+.sis-portal-offer-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+.sis-portal-btn-modal-decline {
+  background: #fff;
+  border: 1px solid rgba(217, 83, 79, 0.4);
+  color: #c0392b;
+}
+.sis-portal-btn-modal-decline:hover:not(:disabled) {
+  background: rgba(217, 83, 79, 0.08);
+}
+
+/* ---------------- Voice agent widget ---------------- */
+
+/* Fixed to the viewport's vertical center on the trailing edge — sits at
+   "middle right of the hero" on first load, and stays reachable while
+   scrolling without competing with the footer at the very bottom. */
+.sis-portal-voice-widget {
+  position: fixed;
+  top: 50%;
+  inset-inline-end: 28px;
+  transform: translateY(-50%);
+  z-index: 190;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+}
+/* Below ~820px the hero copy runs the full width, so a vertically-centered
+   widget on the trailing edge collides with the paragraph text — drop back
+   to a bottom-anchored corner FAB like a standard chat widget instead. */
+@media (max-width: 820px) {
+  .sis-portal-voice-widget {
+    top: auto;
+    bottom: 24px;
+    inset-inline-end: 20px;
+    transform: none;
+  }
+}
+
+.sis-portal-voice-trigger-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sis-portal-voice-fab {
+  position: relative;
+  flex-shrink: 0;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, var(--sis-primary, #1e3a5f), var(--sis-secondary, #c8922a));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32);
+  animation: sisPortalFabPulse 3s ease-in-out infinite;
+  transition: transform 0.2s ease;
+}
+.sis-portal-voice-fab:hover {
+  transform: scale(1.06);
+}
+@keyframes sisPortalFabPulse {
+  0%, 100% { box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32), 0 0 0 0 rgba(var(--bs-secondary-rgb, 200, 146, 42), 0.4); }
+  50% { box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32), 0 0 0 16px rgba(var(--bs-secondary-rgb, 200, 146, 42), 0); }
+}
+
+/* Dashed halo ring, sized just outside the button — echoes the reference
+   mascot's orbiting-ellipse motif. */
+.sis-portal-voice-ring {
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 255, 255, 0.55);
+  animation: sisPortalRingSpin 12s linear infinite;
+  pointer-events: none;
+}
+@keyframes sisPortalRingSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Animated mascot recreation (see RobotIcon in VoiceAgentWidget.jsx) */
+.sis-bot-svg {
+  overflow: visible;
+}
+.sis-bot-body-group,
+.sis-bot-arm-right,
+.sis-bot-eyes,
+.sis-bot-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.sis-bot-body-group {
+  animation: sisBotBob 3s ease-in-out infinite;
+}
+@keyframes sisBotBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+.sis-bot-arm-right {
+  animation: sisBotWave 2.6s ease-in-out infinite;
+}
+@keyframes sisBotWave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-14deg); }
+  50% { transform: rotate(4deg); }
+  75% { transform: rotate(-10deg); }
+}
+.sis-bot-eyes {
+  animation: sisBotBlink 4.5s ease-in-out infinite;
+}
+@keyframes sisBotBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.15); }
+}
+.sis-bot-glow {
+  animation: sisBotGlow 2.4s ease-in-out infinite;
+}
+@keyframes sisBotGlow {
+  0%, 100% { opacity: 0.35; transform: scale(0.9); }
+  50% { opacity: 0.6; transform: scale(1.08); }
+}
+
+.sis-portal-voice-label {
+  position: relative;
+  background: #14181f;
+  color: #fff;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 10px 18px;
+  border-radius: 999px;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.3);
+  animation: sisPortalFadeUp 0.5s 1.2s ease-out both, sisPortalLabelFloat 3.4s 2s ease-in-out infinite;
+  pointer-events: none;
+}
+.sis-portal-voice-label::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: -5px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  width: 10px;
+  height: 10px;
+  background: #14181f;
+}
+@keyframes sisPortalLabelFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@media (max-width: 560px) {
+  .sis-portal-voice-label {
+    display: none;
+  }
+}
+
+.sis-portal-voice-panel {
+  position: relative;
+  width: min(320px, calc(100vw - 40px));
+  background: #14181f;
+  color: #fff;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+  animation: sisPortalFadeUp 0.3s ease-out both;
+  font-family: 'Outfit', sans-serif;
+}
+.sis-portal-voice-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.sis-portal-voice-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sis-primary, #1e3a5f), var(--sis-secondary, #c8922a));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.sis-portal-voice-title {
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+.sis-portal-voice-status {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.5);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sis-portal-voice-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--sis-secondary-light, #dcae4d);
+}
+.sis-portal-voice-status-dot.is-live {
+  background: #4ade80;
+  animation: sisPortalDotPulse 1.6s ease-out infinite;
+}
+@keyframes sisPortalDotPulse {
+  0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55); }
+  70% { box-shadow: 0 0 0 7px rgba(74, 222, 128, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+}
+.sis-portal-voice-body {
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 18px;
+}
+.sis-portal-voice-waveform {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 32px;
+  margin-bottom: 18px;
+  opacity: 0.6;
+}
+.sis-portal-voice-waveform span {
+  width: 3px;
+  border-radius: 2px;
+  background: var(--sis-secondary-light, #dcae4d);
+  animation: sisPortalWave 1.2s ease-in-out infinite;
+}
+.sis-portal-voice-waveform.is-live {
+  opacity: 1;
+}
+.sis-portal-voice-waveform.is-live span {
+  background: #4ade80;
+  animation-duration: 0.7s;
+}
+@keyframes sisPortalWave {
+  0%, 100% { height: 20%; }
+  50% { height: 100%; }
+}
+.sis-portal-voice-error {
+  font-size: 0.76rem;
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 10px;
+  padding: 9px 12px;
+  margin-bottom: 14px;
+}
+.sis-portal-voice-mic {
+  width: 100%;
+  padding: 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: not-allowed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+.sis-portal-voice-mic.is-active {
+  cursor: pointer;
+  border: none;
+  color: #1a1206;
+  background: linear-gradient(135deg, var(--sis-secondary, #c8922a), var(--sis-secondary-light, #dcae4d));
+  box-shadow: 0 10px 22px rgba(var(--bs-secondary-rgb, 200, 146, 42), 0.35);
+}
+.sis-portal-voice-mic.is-active:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+.sis-portal-voice-mic.is-active:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+.sis-portal-voice-mic.is-live {
+  cursor: pointer;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  background: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+}
+.sis-portal-voice-mic.is-live:hover {
+  background: rgba(239, 68, 68, 0.26);
+}
+
+.spin {
+  animation: sisPortalSpin 0.8s linear infinite;
+}
+@keyframes sisPortalSpin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sis-portal-voice-fab,
+  .sis-portal-voice-ring,
+  .sis-portal-voice-label,
+  .sis-portal-voice-status-dot,
+  .sis-portal-voice-waveform span,
+  .sis-bot-body-group,
+  .sis-bot-arm-right,
+  .sis-bot-eyes,
+  .sis-bot-glow,
+  .spin {
+    animation: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .sis-portal-drawer-head,
+  .sis-portal-drawer-body {
+    padding-inline: 22px;
+  }
+  .sis-portal-app-head,
+  .sis-portal-steps,
+  .sis-portal-app-body,
+  .sis-portal-app-footer {
+    padding-inline: 20px;
+  }
+}

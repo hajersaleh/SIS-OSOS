@@ -1,0 +1,128 @@
+/* DashboardPage — unread-notifications banner. Colors route through the
+   theme-aware --sis-info/--bs-info-rgb tokens (see styles/variables.css),
+   so this looks correct in both light and dark mode with zero extra rules. */
+
+.sis-notify-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--sis-info-soft);
+  border: 1px solid rgba(var(--bs-info-rgb, 23, 162, 184), 0.3);
+  color: var(--bs-body-color);
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.sis-notify-banner::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--sis-info);
+}
+
+.sis-notify-banner:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  color: var(--bs-body-color);
+  text-decoration: none;
+}
+
+.sis-notify-icon-wrap {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(var(--bs-info-rgb, 23, 162, 184), 0.16);
+  color: var(--sis-info);
+  animation: sisBellRing 2.8s ease-in-out infinite;
+  transform-origin: 50% 15%;
+}
+
+.sis-notify-badge {
+  position: absolute;
+  top: -3px;
+  inset-inline-end: -3px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--sis-danger);
+  color: #fff;
+  font-size: 0.64rem;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--sis-surface);
+  animation: sisBadgePulse 2s ease-out infinite;
+}
+
+.sis-notify-text {
+  flex: 1;
+  min-width: 0;
+  font-weight: 500;
+}
+
+.sis-notify-cta {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--sis-info);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+.sis-notify-cta-arrow {
+  transition: transform 0.15s ease;
+}
+
+.sis-notify-banner:hover .sis-notify-cta-arrow {
+  transform: translateX(3px);
+}
+
+[dir='rtl'] .sis-notify-cta-arrow {
+  transform: scaleX(-1);
+}
+
+[dir='rtl'] .sis-notify-banner:hover .sis-notify-cta-arrow {
+  transform: scaleX(-1) translateX(3px);
+}
+
+@keyframes sisBellRing {
+  0%, 80%, 100% { transform: rotate(0deg); }
+  82% { transform: rotate(-14deg); }
+  84% { transform: rotate(12deg); }
+  86% { transform: rotate(-10deg); }
+  88% { transform: rotate(7deg); }
+  90% { transform: rotate(-4deg); }
+  92% { transform: rotate(0deg); }
+}
+
+@keyframes sisBadgePulse {
+  0% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.55); }
+  70% { box-shadow: 0 0 0 8px rgba(220, 53, 69, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sis-notify-icon-wrap,
+  .sis-notify-badge,
+  .sis-notify-cta-arrow {
+    animation: none;
+    transition: none;
+  }
+}

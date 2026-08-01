@@ -1,0 +1,44 @@
+# ============================================================
+# Enterprise SIS — root .gitignore
+# ============================================================
+
+# --- Dependencies ---
+node_modules/
+**/node_modules/
+
+# --- Environment / secrets ---
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# --- Build output ---
+dist/
+dist-ssr/
+build/
+
+# --- Runtime-generated data (user uploads, exports) — never source-controlled ---
+backend/uploads/
+backend/exports-private/
+
+# --- Logs ---
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --- Test / coverage ---
+coverage/
+
+# --- Editor / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Vite ---
+.vite/
+*.local
+
+# --- Misc scratch ---
+*.tmp

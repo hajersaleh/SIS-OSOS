@@ -1,0 +1,352 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * Global application styles.
+ * Bootstrap Reboot provides the base reset; this file layers SIS branding,
+ * component polish, scrollbars, focus rings, and print rules on top.
+ */
+
+/* ---------- Base ---------- */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--sis-font-sans);
+  font-size: var(--sis-font-size-base);
+  line-height: var(--sis-line-height-base);
+  color: var(--sis-text);
+  background-color: var(--sis-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--sis-font-weight-semibold);
+  color: var(--sis-text);
+}
+
+a {
+  text-decoration: none;
+}
+
+/* ---------- Accessible focus ring ---------- */
+:focus-visible {
+  outline: 2px solid var(--sis-secondary);
+  outline-offset: 2px;
+}
+
+.btn:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible {
+  box-shadow: 0 0 0 0.2rem rgba(200, 146, 42, 0.35);
+}
+
+/* Screen-reader-only helper (in case Bootstrap's is not loaded) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary {
+  --bs-btn-bg: var(--sis-primary);
+  --bs-btn-border-color: var(--sis-primary);
+  --bs-btn-hover-bg: var(--sis-primary-dark);
+  --bs-btn-hover-border-color: var(--sis-primary-dark);
+  --bs-btn-active-bg: var(--sis-primary-dark);
+  --bs-btn-active-border-color: var(--sis-primary-dark);
+  --bs-btn-disabled-bg: var(--sis-primary);
+  --bs-btn-disabled-border-color: var(--sis-primary);
+}
+
+.btn-secondary {
+  --bs-btn-bg: var(--sis-secondary);
+  --bs-btn-border-color: var(--sis-secondary);
+  --bs-btn-hover-bg: #b07f1f;
+  --bs-btn-hover-border-color: #b07f1f;
+  --bs-btn-active-bg: #b07f1f;
+  --bs-btn-color: #fff;
+  --bs-btn-hover-color: #fff;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--sis-primary);
+  --bs-btn-border-color: var(--sis-primary);
+  --bs-btn-hover-bg: var(--sis-primary);
+  --bs-btn-hover-border-color: var(--sis-primary);
+}
+
+/* ---------- Cards ---------- */
+.card {
+  border: 1px solid var(--sis-border);
+  border-radius: var(--sis-radius-lg);
+  box-shadow: var(--sis-shadow-card);
+  transition: box-shadow var(--sis-transition), border-color var(--sis-transition);
+}
+
+.card-title {
+  font-weight: var(--sis-font-weight-semibold);
+}
+
+/* Opt-in tile treatment for small summary/stat/catalog cards (KPI tiles,
+   award cards, catalog entries, ...) — NOT applied to full-page content
+   containers (a big DataTable wrapper lifting on hover while scrolling
+   would just look janky), so this stays a class you add, not the `.card`
+   default. */
+.sis-card-hover {
+  transition: box-shadow var(--sis-transition), transform var(--sis-transition), border-color var(--sis-transition);
+}
+.sis-card-hover:hover {
+  box-shadow: var(--sis-shadow-hover);
+  border-color: var(--sis-border-strong);
+  transform: translateY(-3px);
+}
+
+/* Soft-tinted rounded icon container for card headers — pair with an
+   inline `background`/`color` using a `--sis-<tone>-soft`/`--sis-<tone>`
+   pair (see DashboardPage.jsx's MetricCard for the canonical usage) so the
+   tone stays data-driven per card while the geometry stays consistent. */
+.sis-icon-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--sis-radius);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ---------- Forms ---------- */
+.form-label {
+  font-weight: var(--sis-font-weight-medium);
+  font-size: var(--sis-font-size-sm);
+  color: var(--sis-text);
+  margin-bottom: var(--sis-space-1);
+}
+.form-control,
+.form-select {
+  font-size: var(--sis-font-size-base);
+  border-color: var(--sis-border-strong);
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--sis-primary-light);
+  box-shadow: 0 0 0 0.2rem rgba(30, 58, 95, 0.15);
+}
+.required-mark {
+  color: var(--sis-danger);
+  margin-inline-start: 2px;
+}
+
+/* ---------- Tables ---------- */
+/* Bootstrap's .table-light is a fixed color regardless of theme (stays white
+   in dark mode) — DataTable.jsx uses this instead so the header follows
+   --sis-bg, matching Bootstrap's light-mode value near-exactly while still
+   going dark under [data-theme=dark]. */
+.sis-datatable-head {
+  background-color: var(--sis-bg);
+}
+/* RPT-F-04: dashboard KPI cards that drill down to their underlying register. */
+.sis-kpi-card-clickable {
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.sis-kpi-card-clickable:hover,
+.sis-kpi-card-clickable:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1) !important;
+}
+.sis-kpi-card-clickable:focus-visible {
+  outline: 2px solid var(--sis-primary);
+  outline-offset: 2px;
+}
+.sis-table thead th {
+  background-color: var(--sis-primary);
+  color: var(--sis-text-inverse);
+  font-weight: var(--sis-font-weight-semibold);
+  font-size: var(--sis-font-size-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.sis-table tbody tr:hover {
+  background-color: var(--sis-primary-soft);
+}
+.sis-table td {
+  vertical-align: middle;
+}
+
+/* ---------- App shell / sidebar ---------- */
+.sis-sidebar {
+  background-color: var(--sis-sidebar-bg);
+  color: var(--sis-sidebar-text);
+  flex-shrink: 0;
+  transition: width var(--sis-transition);
+}
+.sis-nav-link {
+  transition: background-color var(--sis-transition-fast);
+}
+.sis-nav-link:hover {
+  background-color: var(--sis-sidebar-hover);
+  color: var(--sis-sidebar-text) !important;
+}
+.sis-nav-link--active {
+  background-color: var(--sis-sidebar-active) !important;
+  color: var(--sis-text-inverse) !important;
+  font-weight: var(--sis-font-weight-semibold);
+}
+@media (max-width: 991.98px) {
+  .sis-sidebar {
+    position: fixed;
+    top: 0;
+    inset-inline-start: 0;
+    height: 100vh;
+    transform: translateX(-100%);
+    transition: transform var(--sis-transition);
+    z-index: var(--sis-z-sidebar);
+  }
+  [dir='rtl'] .sis-sidebar {
+    transform: translateX(100%);
+  }
+  .sis-sidebar--open {
+    transform: translateX(0);
+  }
+}
+
+/* ---------- Scrollbars ---------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c3cad4 transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: #c3cad4;
+  border-radius: var(--sis-radius-pill);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #9aa5b5;
+}
+
+/* ---------- Skeleton shimmer ---------- */
+@keyframes sis-shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.sis-skeleton {
+  background: linear-gradient(90deg, #eceff3 25%, #f5f7fa 50%, #eceff3 75%);
+  background-size: 800px 100%;
+  animation: sis-shimmer 1.4s infinite linear;
+  border-radius: var(--sis-radius);
+}
+
+/* ---------- Spinning icon (in-progress indicators) ---------- */
+@keyframes sis-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.sis-spin {
+  animation: sis-spin 1s linear infinite;
+}
+
+/* ---------- Animated counter helper ---------- */
+@keyframes sis-fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.sis-fade-up {
+  animation: sis-fade-up var(--sis-transition) both;
+}
+
+/* ---------- SweetAlert2 theme ---------- */
+.swal2-popup {
+  font-family: var(--sis-font-sans) !important;
+  border-radius: var(--sis-radius-md) !important;
+}
+.swal2-title {
+  color: var(--sis-text) !important;
+  font-size: var(--sis-font-size-xl) !important;
+}
+.swal2-styled.swal2-confirm {
+  background-color: var(--sis-primary) !important;
+  border-radius: var(--sis-radius) !important;
+}
+.swal2-styled.swal2-confirm.sis-swal-danger {
+  background-color: var(--sis-danger) !important;
+}
+.swal2-styled.swal2-cancel {
+  background-color: #fff !important;
+  color: var(--sis-text) !important;
+  border: 1px solid var(--sis-border-strong) !important;
+  border-radius: var(--sis-radius) !important;
+}
+.swal2-toast {
+  box-shadow: var(--sis-shadow-dropdown) !important;
+}
+
+/* ---------- Print ---------- */
+@media print {
+  .sis-sidebar,
+  .sis-navbar,
+  .sis-no-print,
+  .btn,
+  .sis-footer {
+    display: none !important;
+  }
+  .sis-content {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body {
+    background: #fff;
+  }
+  .card {
+    box-shadow: none !important;
+    border: 1px solid #ccc;
+  }
+}
+
+/* ---------- Utility helpers (non-Tailwind, semantic) ---------- */
+.sis-text-truncate-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* ---------- Topbar icon controls ---------- */
+/* Shared fixed-square footprint for the topbar's language/theme toggles so
+   an icon-only button (ThemeToggle) and a short-text button (LanguageSwitcher)
+   line up as a matched pair instead of one being visibly wider/narrower. */
+.sis-topbar-icon-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}

@@ -1,0 +1,73 @@
+name: Backend regression suite
+
+# PRD-driven CI: runs the full Jest suite (7 regression test files covering
+# ADM/FIN/TTB/ATT/APT/ACA/RPT acceptance criteria + the OpenAPI contract
+# tests) against a freshly bootstrapped SQL Server instance on every push and
+# pull request that touches the backend or the database scripts.
+#
+# NOTE (2026-07-30): this workflow is prepared infrastructure, added at the
+# user's request as part of closing out the regression-testing round's
+# recommended follow-up work. It has NOT been run end-to-end by a real CI
+# runner — this project has no git repository yet (no remote to trigger a
+# workflow run against), and this sandbox has no working Docker daemon to
+# validate the SQL Server bootstrap locally either. Runner OS is
+# `windows-latest` rather than the more common `ubuntu-latest` because
+# backend/package.json declares `msnodesqlv8` (a native Windows ODBC driver
+# wrapper used for local Windows-Auth dev) as a direct dependency — `npm ci`
+# would fail outright trying to build/install it on a Linux runner. If this
+# project's Windows-Auth dev-only dependency is ever made optional, this can
+# move to a cheaper/faster ubuntu-latest + Linux SQL Server container setup.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - 'Database/**'
+      - '.github/workflows/test.yml'
+  pull_request:
+    paths:
+      - 'backend/**'
+      - 'Database/**'
+      - '.github/workflows/test.yml'
+
+jobs:
+  test:
+    runs-on: windows-latest
+    env:
+      DB_WINDOWS_AUTH: 'false'
+      DB_NAME: SIS_V1
+      DB_USER: sa
+      DB_PASSWORD: ${{ secrets.CI_SQL_SA_PASSWORD || 'RegressionTest!2026' }}
+      DB_ENCRYPT: 'false'
+      DB_TRUST_SERVER_CERT: 'true'
+      JWT_ACCESS_SECRET: ci-test-access-secret-not-for-production
+      JWT_REFRESH_SECRET: ci-test-refresh-secret-not-for-production
+      NODE_ENV: test
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install SQL Server + sqlcmd
+        uses: potatoqualitee/mssqlsuite@v1.7
+        with:
+          install: sqlengine, sqlclient
+          sa-password: ${{ env.DB_PASSWORD }}
+          show-log: true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Bootstrap database (Schema + Procedures + Seeds)
+        working-directory: backend
+        run: node scripts/apply-schema.js --server localhost --user sa --password "$env:DB_PASSWORD"
+
+      - name: Run regression + contract test suite
+        working-directory: backend
+        run: npm test
