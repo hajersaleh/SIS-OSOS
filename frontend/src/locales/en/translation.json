@@ -1001,7 +1001,7 @@
       "coursesMapped": "Courses Mapped",
       "categoryName": "Category Name",
       "categoryType": "Category Type",
-      "categoryTypePlaceholder": "e.g. Core, Elective, GeneralEd",
+      "categoryTypePlaceholder": "-- Select --",
       "requiredCreditHours": "Required Credit Hours",
       "addCategory": "Add Category",
       "category": "Category",

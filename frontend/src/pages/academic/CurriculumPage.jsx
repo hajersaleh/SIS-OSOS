@@ -28,6 +28,7 @@ function errText(err, t) {
 
 const COURSE_TYPES = ['Core', 'Elective', 'GeneralEducation', 'Lab', 'Seminar'];
 const PREREQ_TYPES = ['Prerequisite', 'Corequisite', 'Recommended'];
+const CATEGORY_TYPES = ['Mandatory', 'Elective', 'General', 'Core', 'Graduation'];
 
 /* -------------------------------- Courses -------------------------------- */
 
@@ -525,7 +526,12 @@ function ManagePlanModal({ planId, onClose, onChanged }) {
         </div>
         <div className="col-md-3">
           <label className="form-label small">{t('academic.curriculum.categoryType')}</label>
-          <input className="form-control form-control-sm" placeholder={t('academic.curriculum.categoryTypePlaceholder')} value={catForm.categoryType} onChange={(e) => setCatForm({ ...catForm, categoryType: e.target.value })} />
+          <select className="form-select form-select-sm" value={catForm.categoryType} onChange={(e) => setCatForm({ ...catForm, categoryType: e.target.value })}>
+            <option value="">{t('academic.curriculum.categoryTypePlaceholder')}</option>
+            {CATEGORY_TYPES.map((type) => (
+              <option key={type} value={type}>{type}</option>
+            ))}
+          </select>
         </div>
         <div className="col-md-3">
           <label className="form-label small">{t('academic.curriculum.requiredCreditHours')}</label>

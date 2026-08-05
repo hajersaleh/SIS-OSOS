@@ -1009,7 +1009,7 @@
       "coursesMapped": "المقررات المُدرَجة",
       "categoryName": "اسم الفئة",
       "categoryType": "نوع الفئة",
-      "categoryTypePlaceholder": "مثال: إجباري، اختياري، متطلبات عامة",
+      "categoryTypePlaceholder": "-- اختر --",
       "requiredCreditHours": "الساعات المعتمدة المطلوبة",
       "addCategory": "إضافة فئة",
       "category": "الفئة",
