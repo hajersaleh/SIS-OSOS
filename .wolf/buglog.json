@@ -2592,6 +2592,64 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-08-01T00:00:00Z"
+    },
+    {
+      "id": "bug-137",
+      "timestamp": "2026-08-03T06:34:00Z",
+      "error_message": "User report: OTP verification code not sending to email",
+      "file": "backend/src/infra/delivery.js, backend/.env",
+      "root_cause": "Two independent issues stacked: (1) Redis + the notification worker (node src/jobs/worker.js) were simply not running in this dev environment, so every notify() call enqueue-timed-out and was silently swallowed by notification.engine.js#notify's per-recipient try/catch (business transactions never fail on a notification error by design) -- confirmed via NotificationLog rows stuck in Failed with 'queue sis.email unavailable (enqueue timed out)'. (2) After standing Redis+worker back up, OTP emails logged Status=Sent (SMTP transaction succeeded, no exception thrown) but never actually arrived -- SMTP_FROM in backend/.env was \"SIS Notifications <no-reply@example.com>\", a domain that does not match the authenticated SMTP_USER (azizooo5@gmail.com); Gmail's relay accepts the send but silently drops/filters mail whose From-header domain is not the authenticated account or a verified alias, so the DB \"Sent\" status was a false positive the whole time.",
+      "fix": "Installed a real Redis (winget taizod1024.redis-windows-fork, 8.8.0 portable EXE -- the older Redis.Redis winget package is 3.0.504, too old for BullMQ which requires >=5.0.0, and Memurai.MemuraiDeveloper's MSI failed with 1603 in this non-elevated shell) and started it as a background process on 6379. Started the worker (npm run worker). Restarted the backend API process too, since its long-lived ioredis/BullMQ Queue singleton had cached a stale handshake from a Redis 3.0.504 instance it briefly saw mid-troubleshooting and kept enforcing that version guard even after the real Redis was swapped in. Fixed SMTP_FROM in backend/.env to use the authenticated azizooo5@gmail.com address instead of the fake no-reply@example.com domain. Also hardened backend/src/infra/delivery.js#sendEmail to check nodemailer's info.rejected array and report ok:false if the SMTP server accepted the transaction but rejected the specific recipient, instead of unconditionally trusting any non-throwing sendMail() call -- this exact class of false-positive Sent status is what made the bug invisible in NotificationLog/DB status alone. Verified live end-to-end: user confirmed real receipt of the OTP email in azizooo5@gmail.com after the From-address fix.",
+      "tags": [
+        "email",
+        "otp",
+        "redis",
+        "bullmq",
+        "worker",
+        "smtp",
+        "gmail",
+        "notification",
+        "false-positive-status"
+      ],
+      "related_bugs": ["bug-139"],
+      "occurrences": 1,
+      "last_seen": "2026-08-03T06:34:00Z"
+    },
+    {
+      "id": "bug-138",
+      "timestamp": "2026-08-04T00:00:00Z",
+      "error_message": "[Microsoft][ODBC Driver Manager] Data source name not found and no default driver specified, then later Cannot generate SSPI context / TCP Provider: No connection could be made because the target machine actively refused it",
+      "file": "backend/src/infra/db.js, backend/.env",
+      "root_cause": "Three stacked environment issues surfaced when starting the backend on this machine for the first time this session: (1) mssql/msnodesqlv8's resolveDriver() built no explicit connectionString, so the library defaulted to Driver={SQL Server Native Client 11.0}, which isn't installed here (only ODBC Driver 17/18 for SQL Server are); (2) backend/.env's DB_SERVER was still 'AHMED-SPECTRE', a stale/renamed machine name -- this machine is actually 'HAJAR' (confirmed: even bare `sqlcmd -S AHMED-SPECTRE -E` failed identically, proving it wasn't an app bug); (3) after fixing the server name, the connection string's explicit `,1433` port forced a TCP/IP connection attempt, which is refused on this box (TCP/IP not enabled for the instance), while the default protocol negotiation (shared memory/named pipes for a local server name) works -- same as `sqlcmd -S HAJAR -E` with no port succeeds.",
+      "fix": "db.js#resolveDriver(): build an explicit connectionString for the Windows-Auth path targeting 'ODBC Driver 17 for SQL Server' (the driver actually installed), with Server=<DB_SERVER> and NO explicit port so the driver falls back to the same protocol sqlcmd uses locally. backend/.env: DB_SERVER changed from AHMED-SPECTRE to HAJAR per user instruction.",
+      "tags": ["db", "mssql", "msnodesqlv8", "odbc", "windows-auth", "sspi", "env", "dev-environment"],
+      "related_bugs": ["bug-011"],
+      "occurrences": 1,
+      "last_seen": "2026-08-04T00:00:00Z"
+    },
+    {
+      "id": "bug-139",
+      "timestamp": "2026-08-04T00:30:00Z",
+      "error_message": "User report: OTP verification code not sending (recurrence of bug-137)",
+      "file": "n/a (environment state, no code change)",
+      "root_cause": "Same underlying cause as bug-137 (Redis + notification worker not running), but a new detail: the portable Redis binary (taizod1024.redis-windows-fork) installed via winget during bug-137's fix was GONE this session -- `winget list --id taizod1024.redis-windows-fork` returned 'No installed package found'. This dev sandbox's OS-level state (winget-installed packages, not just running processes) does not persist across sessions, not merely the running Redis/worker processes as previously assumed. Confirmed via the request-timing fingerprint again: POST /public/otp/request took 3.3s (the notification.engine.js bounded-enqueue timeout) and returned 200 anyway, per notify()'s designed never-fail-the-transaction behavior.",
+      "fix": "Reinstalled taizod1024.redis-windows-fork via `winget install --id taizod1024.redis-windows-fork --accept-package-agreements --accept-source-agreements -e` (non-interactive flags needed to avoid the msstore source agreement prompt blocking a non-interactive shell), started redis-server.exe as a background process on 6379, started `npm run worker` in backend/. Verified end-to-end: a real POST /public/otp/request against the running backend returned in 0.11s (no timeout), NotificationLog row logged Status=Sent with no ErrorMessage, and the user confirmed real receipt of the email.",
+      "tags": ["email", "otp", "redis", "worker", "notification", "dev-environment", "recurrence", "winget"],
+      "related_bugs": ["bug-137"],
+      "occurrences": 1,
+      "last_seen": "2026-08-04T00:30:00Z"
+    },
+    {
+      "id": "bug-140",
+      "timestamp": "2026-08-05T10:00:00Z",
+      "error_message": "New-user-created notification email did not fire; after fixing that and restarting, a live test to adhil@osos.om showed NotificationLog Status=Sent but the user reported the email never arrived in their inbox.",
+      "file": "backend/src/services/user-admin.service.js",
+      "root_cause": "Two separate issues. (1) `create()` never called `notify()` at all — sending a temp-password email on new-user creation was a missing feature, not a regression (UsersPage.jsx only ever displayed the temp password in-UI, per the existing 'temp-password flow'). (2) After wiring notify('USR_ACCOUNT_CREATED', ...) in, the already-running backend (`npm start` -> plain `node src/server.js`, no nodemon/watch) kept serving the OLD module code from its in-memory cache — curl-testing against it showed the user-create API succeeding but zero NotificationLog rows, which looked like notify() silently failing until realizing the running process predates the edit.",
+      "fix": "Added Database/Seeds/45_UserAccountCreatedNotification.sql (NotificationTemplate 'USR-ACCOUNT-CREATED' + NotificationRule 'USR_ACCOUNT_CREATED', ExplicitList resolver, Email channel) applied live via sqlcmd, and a notify('USR_ACCOUNT_CREATED', {...}) call in user-admin.service.js#create() right after the user row + roles are created, with recipients:[{email: dto.email}] and data incl. Username/TemporaryPassword/FullName. Stopped and restarted the stale `node src/server.js` process for the new code to load, then re-verified via a throwaway server-minted JWT (sysadmin) + curl POST /api/v1/admin/users. FOLLOW-UP (same session, 3 real recipients tested): (1) direct nodemailer test to a plain Gmail address (hajer94hct@gmail.com) — Gmail returned '250 2.0.0 OK', user confirmed receipt; (2) real UI-driven user creation ('hajeralsharji', recipient hajeralsharji94@hotmail.com) — NotificationLog Status=Sent, user initially reported non-receipt then confirmed it DID arrive (just needed more time/a spam-folder check); (3) recipient adhil@osos.om — NotificationLog Status=Sent but receipt still unconfirmed. CONCLUSION: the feature (services/user-admin.service.js#create -> notify('USR_ACCOUNT_CREATED') -> Database/Seeds/45 template/rule -> infra/delivery.js SMTP) is confirmed working end-to-end for both Gmail and Hotmail/Outlook recipients. Only the osos.om domain remains unconfirmed — most likely that domain's own mail gateway/spam filtering or delivery delay, not a defect in this code path.",
+      "tags": ["email", "smtp", "notification", "user-creation", "stale-process", "nodemon", "deliverability", "resolved-gmail", "resolved-hotmail", "osos-domain-unconfirmed"],
+      "related_bugs": ["bug-137", "bug-139"],
+      "occurrences": 1,
+      "last_seen": "2026-08-05T10:45:00Z"
     }
   ]
 }
