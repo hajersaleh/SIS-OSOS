@@ -13,6 +13,7 @@ import { AppError } from '../shared/errors.js';
 import { emitAudit, writeLoginEvent } from '../shared/audit/audit.service.js';
 import { hashPassword, validatePasswordPolicy } from '../shared/auth/password.service.js';
 import { invalidatePermissions } from '../shared/auth/middleware.js';
+import { notify } from '../engine/notification/notification.engine.js';
 
 const MODULE = 'Users';
 
@@ -113,6 +114,15 @@ export async function create(dto, ctx) {
 
   await audit(ctx, 'Create', userId, { after: { username: dto.username, email: dto.email, userType: dto.userType, roleIds: dto.roleIds ?? [] } });
   const created = await userRepo.getUserWithRoles(userId);
+
+  await notify('USR_ACCOUNT_CREATED', {
+    data: { FullName: created.FullName ?? dto.username, Username: dto.username, TemporaryPassword: tempPassword },
+    recipients: [{ email: dto.email }],
+    entityType: 'AppUser',
+    entityId: userId,
+    correlationId: ctx.correlationId,
+  });
+
   return { user: created, temporaryPassword: dto.password ? undefined : tempPassword };
 }
 
