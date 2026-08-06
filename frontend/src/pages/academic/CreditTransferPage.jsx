@@ -165,7 +165,7 @@ function ReviewQueueTab() {
   const [statusFilter, setStatusFilter] = useState(searchParams.get('status') ?? '');
   const [decideModal, setDecideModal] = useState(null);
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ['xfer-queue', page, size, statusFilter],
     queryFn: async () => (await api.get('/credit-transfer/requests', { params: { page, size, status: statusFilter || undefined } })).data,
   });
@@ -179,10 +179,21 @@ function ReviewQueueTab() {
     { key: 'Status', label: t('common.statusColumn'), render: (r) => <StatusBadge status={r.Status} /> },
   ];
 
+  if (isError) {
+    return (
+      <div className="alert alert-danger m-3" role="alert">
+        {t('common.failedToLoad')}: {error?.message ?? t('common.requestFailed')}
+        <button className="btn btn-sm btn-outline-danger ms-3" onClick={() => refetch()}>
+          {t('common.retry')}
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div>
       <div className="d-flex justify-content-end mb-3">
-        <select className="form-select form-select-sm" style={{ width: 160 }} value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+        <select className="form-select form-select-sm" style={{ width: 160 }} value={statusFilter} onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}>
           <option value="">{t('academic.creditTransfer.allStatuses')}</option>
           {['Submitted', 'UnderReview', 'Approved', 'Rejected'].map((s) => <option key={s} value={s}>{t(`common.status.${s}`, s)}</option>)}
         </select>

@@ -51,7 +51,7 @@ export default function NotificationsPage() {
   const [page, setPage] = useState(1);
   const size = 20;
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ['notif-inbox', unreadOnly, page],
     queryFn: async () => (await api.get('/notifications', { params: { page, size, ...(unreadOnly ? { unreadOnly: true } : {}) } })).data,
   });
@@ -81,6 +81,17 @@ export default function NotificationsPage() {
   const rows = data?.data ?? [];
   const meta = data?.meta ?? {};
   const totalPages = Math.max(1, Math.ceil((meta.total ?? 0) / size));
+
+  if (isError) {
+    return (
+      <div className="alert alert-danger m-3" role="alert">
+        {t('common.failedToLoad')}: {error?.message ?? t('common.requestFailed')}
+        <button className="btn btn-sm btn-outline-danger ms-3" onClick={() => refetch()}>
+          {t('common.retry')}
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div className="container-fluid py-3" style={{ maxWidth: 860 }}>

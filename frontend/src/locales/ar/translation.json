@@ -161,6 +161,8 @@
     "notes": "ملاحظات",
     "reason": "السبب",
     "requestFailed": "فشل الطلب",
+    "failedToLoad": "فشل تحميل البيانات",
+    "retry": "إعادة المحاولة",
     "statusColumn": "الحالة",
     "crud": {
       "new": "جديد",
@@ -957,9 +959,9 @@
       "courseTypes": {
         "Core": "إجباري",
         "Elective": "اختياري",
-        "GeneralEducation": "متطلبات عامة",
-        "Lab": "معمل",
-        "Seminar": "حلقة دراسية"
+        "Major": "تخصص",
+        "Service": "خدمة",
+        "Remedial": "علاجي"
       },
       "cancel": "إلغاء",
       "saving": "جارٍ الحفظ…",
@@ -2223,6 +2225,8 @@
       "searchPlaceholder": "ابحث باسم المستخدم أو البريد الإلكتروني…",
       "allTypes": "كل الأنواع",
       "search": "بحث",
+      "failedToLoad": "فشل تحميل المستخدمين",
+      "retry": "إعادة المحاولة",
       "username": "اسم المستخدم",
       "email": "البريد الإلكتروني",
       "type": "النوع",

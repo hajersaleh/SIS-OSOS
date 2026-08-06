@@ -326,7 +326,7 @@ function RecommendationsTab() {
   const [createModal, setCreateModal] = useState(false);
   const [form, setForm] = useState({ studentId: '', recommendationType: '', details: '', dueDate: '' });
 
-  const { data: recommendations = [], isLoading } = useQuery({
+  const { data: recommendations = [], isLoading, isError, error, refetch } = useQuery({
     queryKey: ['adv-recommendations', statusFilter],
     queryFn: async () => (await api.get('/advisory/recommendations', { params: statusFilter ? { status: statusFilter } : {} })).data?.data ?? [],
   });
@@ -378,6 +378,17 @@ function RecommendationsTab() {
         ),
     },
   ];
+
+  if (isError) {
+    return (
+      <div className="alert alert-danger m-3" role="alert">
+        {t('common.failedToLoad')}: {error?.message ?? t('common.requestFailed')}
+        <button className="btn btn-sm btn-outline-danger ms-3" onClick={() => refetch()}>
+          {t('common.retry')}
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div>
@@ -866,7 +877,7 @@ function CasesSection() {
     queryFn: async () => (await api.get('/advisory/committees')).data?.data ?? [],
   });
 
-  const { data: cases = [], isLoading } = useQuery({
+  const { data: cases = [], isLoading, isError, error, refetch } = useQuery({
     queryKey: ['adv-cases', statusFilter],
     queryFn: async () => (await api.get('/advisory/cases', { params: statusFilter ? { status: statusFilter } : {} })).data?.data ?? [],
   });
@@ -879,6 +890,17 @@ function CasesSection() {
     { key: 'OpenedDate', label: t('advisory.opened'), render: (r) => fmtDate(r.OpenedDate) },
     { key: 'Status', label: t('common.statusColumn'), render: (r) => <StatusBadge status={r.Status} /> },
   ];
+
+  if (isError) {
+    return (
+      <div className="alert alert-danger m-3" role="alert">
+        {t('common.failedToLoad')}: {error?.message ?? t('common.requestFailed')}
+        <button className="btn btn-sm btn-outline-danger ms-3" onClick={() => refetch()}>
+          {t('common.retry')}
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div>

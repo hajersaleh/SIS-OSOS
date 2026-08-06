@@ -56,7 +56,7 @@ export default function UsersPage() {
     return p;
   }, [page, size, search, userType]);
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ['admin-users', params],
     queryFn: async () => (await api.get('/admin/users', { params })).data,
     placeholderData: keepPreviousData,
@@ -125,6 +125,17 @@ export default function UsersPage() {
           showTempPassword(row.Username, res.temporaryPassword, t)) },
       { icon: <Unlock size={14} />, label: t('admin.users.unlock'), onClick: (row) => rowAction(`/admin/users/${row.UserId}/unlock`) },
       { icon: <Lock size={14} />, label: t('admin.users.lock'), onClick: (row) => rowAction(`/admin/users/${row.UserId}/lock`, t('admin.users.lockConfirm', { username: row.Username })) },
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="alert alert-danger m-3" role="alert">
+        {t('admin.users.failedToLoad')}: {error?.message ?? t('common.requestFailed')}
+        <button className="btn btn-sm btn-outline-danger ms-3" onClick={() => refetch()}>
+          {t('admin.users.retry')}
+        </button>
+      </div>
     );
   }
 

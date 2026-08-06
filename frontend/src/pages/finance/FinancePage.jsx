@@ -16,8 +16,8 @@ import { Eye, CreditCard, PlayCircle, Plus, XCircle } from 'lucide-react';
 import useApi from '../../hooks/useApi';
 import useAuth from '../../hooks/useAuth';
 import useMasterOptions from '../../hooks/useMasterOptions';
+import useDebounce from '../../hooks/useDebounce';
 import DataTable from '../../components/common/DataTable';
-import FilterBar from '../../components/common/FilterBar';
 import Modal from '../../components/common/Modal';
 import StatusBadge from '../../components/common/StatusBadge';
 
@@ -170,10 +170,21 @@ function StatementTab() {
   const isStudent = user?.userType === 'Student';
   const canPayOnline = hasPermission('PAYMENTS', 'CREATE');
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ['invoices', page, size],
     queryFn: async () => (await api.get('/finance/invoices', { params: { page, size } })).data,
   });
+
+  if (isError) {
+    return (
+      <div className="alert alert-danger m-3" role="alert">
+        {t('common.failedToLoad')}: {error?.message ?? t('common.requestFailed')}
+        <button className="btn btn-sm btn-outline-danger ms-3" onClick={() => refetch()}>
+          {t('common.retry')}
+        </button>
+      </div>
+    );
+  }
 
   const columns = [
     { key: 'InvoiceNumber', label: t('finance.billing.invoiceNumberCol') },
@@ -646,14 +657,27 @@ function NotesTab() {
   const canCancel = hasPermission('DEBIT_NOTE', 'UPDATE');
   const [showIssue, setShowIssue] = useState(false);
   const [studentFilter, setStudentFilter] = useState('');
+  const debouncedStudentFilter = useDebounce(studentFilter);
 
-  const { data: creditNotes, isLoading: loadingCredit } = useQuery({
-    queryKey: ['credit-notes', studentFilter],
-    queryFn: async () => (await api.get('/credit-notes', { params: studentFilter ? { studentId: studentFilter } : {} })).data,
+  const {
+    data: creditNotes,
+    isLoading: loadingCredit,
+    isError: creditIsError,
+    error: creditError,
+    refetch: refetchCredit,
+  } = useQuery({
+    queryKey: ['credit-notes', debouncedStudentFilter],
+    queryFn: async () => (await api.get('/credit-notes', { params: debouncedStudentFilter ? { studentId: debouncedStudentFilter } : {} })).data,
   });
-  const { data: debitNotes, isLoading: loadingDebit } = useQuery({
-    queryKey: ['debit-notes', studentFilter],
-    queryFn: async () => (await api.get('/debit-notes', { params: studentFilter ? { studentId: studentFilter } : {} })).data,
+  const {
+    data: debitNotes,
+    isLoading: loadingDebit,
+    isError: debitIsError,
+    error: debitError,
+    refetch: refetchDebit,
+  } = useQuery({
+    queryKey: ['debit-notes', debouncedStudentFilter],
+    queryFn: async () => (await api.get('/debit-notes', { params: debouncedStudentFilter ? { studentId: debouncedStudentFilter } : {} })).data,
   });
 
   const cancel = useMutation({
@@ -671,6 +695,17 @@ function NotesTab() {
     queryClient.invalidateQueries({ queryKey: ['credit-notes'] });
     queryClient.invalidateQueries({ queryKey: ['invoices'] });
   };
+
+  if (creditIsError || debitIsError) {
+    return (
+      <div className="alert alert-danger m-3" role="alert">
+        {t('common.failedToLoad')}: {(creditError ?? debitError)?.message ?? t('common.requestFailed')}
+        <button className="btn btn-sm btn-outline-danger ms-3" onClick={() => { refetchCredit(); refetchDebit(); }}>
+          {t('common.retry')}
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div>

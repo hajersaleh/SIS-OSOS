@@ -274,7 +274,7 @@ function ReviewQueueTab({ term }) {
 
   const canApprove = hasPermission('GRADUATION', 'APPROVE');
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ['grad-queue', status, page, size],
     queryFn: async () => (await api.get('/graduation/applications', { params: { status: status || undefined, page, size } })).data,
   });
@@ -324,6 +324,17 @@ function ReviewQueueTab({ term }) {
     { label: t('students.view'), onClick: (row) => setDetail(row) },
     ...(canApprove ? [{ label: t('graduation.confer'), onClick: (row) => row.Status === 'Approved' && setConferModal(row) }] : []),
   ];
+
+  if (isError) {
+    return (
+      <div className="alert alert-danger m-3" role="alert">
+        {t('common.failedToLoad')}: {error?.message ?? t('common.requestFailed')}
+        <button className="btn btn-sm btn-outline-danger ms-3" onClick={() => refetch()}>
+          {t('common.retry')}
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div>

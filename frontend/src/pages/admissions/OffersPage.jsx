@@ -36,7 +36,7 @@ export default function OffersPage() {
     return p;
   }, [page, size, status]);
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ['admissions-offers', params],
     queryFn: async () => (await api.get('/admissions/offers', { params })).data,
     placeholderData: keepPreviousData,
@@ -73,6 +73,17 @@ export default function OffersPage() {
     actions.push(
       { icon: <CheckCircle2 size={14} />, label: t('admissions.accept'), onClick: (row) => respondWithConfirm(row, 'accept') },
       { icon: <XCircle size={14} />, label: t('admissions.decline'), onClick: (row) => respondWithConfirm(row, 'decline') },
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="alert alert-danger m-3" role="alert">
+        {t('common.failedToLoad')}: {error?.message ?? t('common.requestFailed')}
+        <button className="btn btn-sm btn-outline-danger ms-3" onClick={() => refetch()}>
+          {t('common.retry')}
+        </button>
+      </div>
     );
   }
 

@@ -219,7 +219,7 @@ function WaitlistTab() {
   const programs = useOptions('/masters/programs?size=200');
   const years = useOptions('/masters/academic-years');
 
-  const { data: rows = [], isLoading } = useQuery({
+  const { data: rows = [], isLoading, isError, error, refetch } = useQuery({
     queryKey: ['admissions-waitlist', programId, yearId],
     queryFn: async () => {
       const params = { programId };
@@ -268,6 +268,17 @@ function WaitlistTab() {
     });
   }
 
+  if (isError) {
+    return (
+      <div className="alert alert-danger m-3" role="alert">
+        {t('common.failedToLoad')}: {error?.message ?? t('common.requestFailed')}
+        <button className="btn btn-sm btn-outline-danger ms-3" onClick={() => refetch()}>
+          {t('common.retry')}
+        </button>
+      </div>
+    );
+  }
+
   return (
     <>
       <FilterBar>
@@ -314,7 +325,7 @@ function DuplicatesTab() {
   const [statusFilter, setStatusFilter] = useState('Pending');
   const [mergeCandidate, setMergeCandidate] = useState(null);
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ['admissions-duplicates', statusFilter],
     queryFn: async () => (await api.get('/admissions/duplicates', { params: statusFilter ? { status: statusFilter } : {} })).data,
   });
@@ -375,6 +386,17 @@ function DuplicatesTab() {
     { icon: <GitMerge size={14} />, label: t('admissions.duplicates.merge'), onClick: (row) => setMergeCandidate(row) },
     { icon: <Ban size={14} />, label: t('admissions.duplicates.dismiss'), onClick: onDismiss },
   ] : [];
+
+  if (isError) {
+    return (
+      <div className="alert alert-danger m-3" role="alert">
+        {t('common.failedToLoad')}: {error?.message ?? t('common.requestFailed')}
+        <button className="btn btn-sm btn-outline-danger ms-3" onClick={() => refetch()}>
+          {t('common.retry')}
+        </button>
+      </div>
+    );
+  }
 
   return (
     <>
@@ -457,7 +479,7 @@ export default function ApplicationsPage() {
     return p;
   }, [page, size, status, search]);
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ['admissions-applications', params],
     queryFn: async () => (await api.get('/admissions/applications', { params })).data,
     placeholderData: keepPreviousData,
@@ -585,6 +607,14 @@ export default function ApplicationsPage() {
       {tab === 'duplicates' && <DuplicatesTab />}
 
       {tab === 'applications' && (
+        isError ? (
+          <div className="alert alert-danger m-3" role="alert">
+            {t('common.failedToLoad')}: {error?.message ?? t('common.requestFailed')}
+            <button className="btn btn-sm btn-outline-danger ms-3" onClick={() => refetch()}>
+              {t('common.retry')}
+            </button>
+          </div>
+        ) : (
         <>
           <FilterBar>
             <form className="d-flex gap-2" onSubmit={(e) => { e.preventDefault(); setPage(1); setSearch(searchDraft.trim()); }}>
@@ -629,6 +659,7 @@ export default function ApplicationsPage() {
             onSelectionChange={setSelectedRows}
           />
         </>
+        )
       )}
 
       {createOpen && (

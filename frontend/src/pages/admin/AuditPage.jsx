@@ -12,6 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { ScrollText, KeyRound } from 'lucide-react';
 
 import useApi from '../../hooks/useApi';
+import useDebounce from '../../hooks/useDebounce';
 import DataTable from '../../components/common/DataTable';
 import Modal from '../../components/common/Modal';
 
@@ -45,14 +46,17 @@ function AuditLogTab() {
   const [filters, setFilters] = useState({ module: '', action: '', entityType: '', entityId: '' });
   const [detail, setDetail] = useState(null);
 
-  const { data, isLoading } = useQuery({
-    queryKey: ['audit-log', page, size, filters],
+  const debouncedModule = useDebounce(filters.module);
+  const debouncedEntityType = useDebounce(filters.entityType);
+
+  const { data, isLoading, isError, error, refetch } = useQuery({
+    queryKey: ['audit-log', page, size, debouncedModule, filters.action, debouncedEntityType, filters.entityId],
     queryFn: async () => (await api.get('/audit/log', {
       params: {
         page, size,
-        ...(filters.module ? { module: filters.module } : {}),
+        ...(debouncedModule ? { module: debouncedModule } : {}),
         ...(filters.action ? { action: filters.action } : {}),
-        ...(filters.entityType ? { entityType: filters.entityType } : {}),
+        ...(debouncedEntityType ? { entityType: debouncedEntityType } : {}),
         ...(filters.entityId ? { entityId: filters.entityId } : {}),
       },
     })).data,
@@ -65,6 +69,17 @@ function AuditLogTab() {
     { key: 'Module', label: t('admin.audit.module') },
     { key: 'EntityType', label: t('admin.audit.entity'), render: (r) => <span>{r.EntityType}{r.EntityId ? ` #${r.EntityId}` : ''}</span> },
   ];
+
+  if (isError) {
+    return (
+      <div className="alert alert-danger m-3" role="alert">
+        {t('common.failedToLoad')}: {error?.message ?? t('common.requestFailed')}
+        <button className="btn btn-sm btn-outline-danger ms-3" onClick={() => refetch()}>
+          {t('common.retry')}
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div>
@@ -138,7 +153,7 @@ function LoginAuditTab() {
   const [size, setSize] = useState(20);
   const [eventType, setEventType] = useState('');
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ['audit-logins', page, size, eventType],
     queryFn: async () => (await api.get('/audit/logins', { params: { page, size, ...(eventType ? { eventType } : {}) } })).data,
   });
@@ -158,6 +173,17 @@ function LoginAuditTab() {
     { key: 'ClientIp', label: t('admin.audit.ip'), render: (r) => r.ClientIp ?? '—' },
     { key: 'Details', label: t('admin.audit.details'), render: (r) => <span className="small text-muted">{r.Details ?? '—'}</span> },
   ];
+
+  if (isError) {
+    return (
+      <div className="alert alert-danger m-3" role="alert">
+        {t('common.failedToLoad')}: {error?.message ?? t('common.requestFailed')}
+        <button className="btn btn-sm btn-outline-danger ms-3" onClick={() => refetch()}>
+          {t('common.retry')}
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div>

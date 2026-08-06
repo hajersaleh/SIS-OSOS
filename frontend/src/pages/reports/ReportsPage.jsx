@@ -434,13 +434,24 @@ function FinanceTab({ term }) {
     enabled: Boolean(term.semesterId),
   });
 
-  const { data: overdue, isLoading: overdueLoading } = useQuery({
+  const { data: overdue, isLoading: overdueLoading, isError: overdueIsError, error: overdueError, refetch: refetchOverdue } = useQuery({
     queryKey: ['reports-overdue', term.semesterId, page, size],
     queryFn: async () => (await api.get('/reports/analytics/finance/overdue-invoices', { params: { semesterId: term.semesterId, page, size } })).data,
     enabled: Boolean(term.semesterId),
   });
 
   if (isLoading) return <div className="text-muted text-center py-5">{t('common.loading')}</div>;
+
+  if (overdueIsError) {
+    return (
+      <div className="alert alert-danger m-3" role="alert">
+        {t('common.failedToLoad')}: {overdueError?.message ?? t('common.requestFailed')}
+        <button className="btn btn-sm btn-outline-danger ms-3" onClick={() => refetchOverdue()}>
+          {t('common.retry')}
+        </button>
+      </div>
+    );
+  }
 
   const summary = data?.collectionSummary ?? {};
   const aging = data?.agingBuckets ?? {};

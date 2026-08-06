@@ -157,6 +157,8 @@
     "notes": "Notes",
     "reason": "Reason",
     "requestFailed": "Request failed",
+    "failedToLoad": "Failed to load data",
+    "retry": "Retry",
     "statusColumn": "Status",
     "crud": {
       "new": "New",
@@ -949,9 +951,9 @@
       "courseTypes": {
         "Core": "Core",
         "Elective": "Elective",
-        "GeneralEducation": "General Education",
-        "Lab": "Lab",
-        "Seminar": "Seminar"
+        "Major": "Major",
+        "Service": "Service",
+        "Remedial": "Remedial"
       },
       "cancel": "Cancel",
       "saving": "Saving…",
@@ -2211,6 +2213,8 @@
       "searchPlaceholder": "Search username or email…",
       "allTypes": "All types",
       "search": "Search",
+      "failedToLoad": "Failed to load users",
+      "retry": "Retry",
       "username": "Username",
       "email": "Email",
       "type": "Type",

@@ -55,7 +55,7 @@ function CatalogTab({ term }) {
     return p;
   }, [term.semesterId, term.campusId, search]);
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ['reg-catalog', params],
     queryFn: async () => (await api.get('/registration/catalog', { params })).data,
     enabled: Boolean(term.semesterId),
@@ -121,6 +121,17 @@ function CatalogTab({ term }) {
   const actions = hasPermission('REGISTRATION', 'CREATE')
     ? [{ icon: <UserPlus size={14} />, label: isStudent ? t('academic.registration.enroll') : t('academic.registration.enrollStudent'), onClick: handleEnroll }]
     : [];
+
+  if (isError) {
+    return (
+      <div className="alert alert-danger m-3" role="alert">
+        {t('common.failedToLoad')}: {error?.message ?? t('common.requestFailed')}
+        <button type="button" className="btn btn-sm btn-outline-danger ms-3" onClick={() => refetch()}>
+          {t('common.retry')}
+        </button>
+      </div>
+    );
+  }
 
   return (
     <>

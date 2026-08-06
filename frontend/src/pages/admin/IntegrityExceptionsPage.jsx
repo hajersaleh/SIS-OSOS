@@ -53,7 +53,7 @@ export default function IntegrityExceptionsPage() {
   const [size, setSize] = useState(20);
   const [filters, setFilters] = useState({ status: 'Open', severity: '', checkCode: '' });
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ['integrity-exceptions', page, size, filters],
     queryFn: async () => (await api.get('/admin/integrity/exceptions', {
       params: {
@@ -120,6 +120,17 @@ export default function IntegrityExceptionsPage() {
         },
       ]
     : [];
+
+  if (isError) {
+    return (
+      <div className="alert alert-danger m-3" role="alert">
+        {t('common.failedToLoad')}: {error?.message ?? t('common.requestFailed')}
+        <button className="btn btn-sm btn-outline-danger ms-3" onClick={() => refetch()}>
+          {t('common.retry')}
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div className="container-fluid py-3">

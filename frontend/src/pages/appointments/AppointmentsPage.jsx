@@ -399,7 +399,7 @@ function RequestsTab() {
   const queryClient = useQueryClient();
   const [statusFilter, setStatusFilter] = useState('');
 
-  const { data: appointments = [], isLoading } = useQuery({
+  const { data: appointments = [], isLoading, isError, error, refetch } = useQuery({
     queryKey: ['apt-queue', statusFilter],
     queryFn: async () => (await api.get('/appointments/appointments', { params: statusFilter ? { status: statusFilter } : {} })).data?.data ?? [],
   });
@@ -418,6 +418,17 @@ function RequestsTab() {
     { key: 'Mode', label: t('appointments.mode'), render: (r) => (r.Mode === 'InPerson' ? t('appointments.inPerson') : t('appointments.online')) },
     { key: 'Status', label: t('common.statusColumn'), render: (r) => <StatusBadge status={r.Status} /> },
   ];
+
+  if (isError) {
+    return (
+      <div className="alert alert-danger m-3" role="alert">
+        {t('common.failedToLoad')}: {error?.message ?? t('common.requestFailed')}
+        <button className="btn btn-sm btn-outline-danger ms-3" onClick={() => refetch()}>
+          {t('common.retry')}
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div>
