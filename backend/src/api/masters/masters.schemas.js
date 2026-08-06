@@ -7,6 +7,10 @@
 import { z } from 'zod';
 
 export const idParam = z.object({ id: z.coerce.number().int().positive() });
+export const categoryIdParam = z.object({
+  id: z.coerce.number().int().positive(),
+  categoryId: z.coerce.number().int().positive(),
+});
 export const listQuery = z
   .object({
     page: z.coerce.number().int().min(1).default(1),
@@ -140,8 +144,10 @@ export const courseCreate = z.object({
   lecHours: z.coerce.number().int().min(0).max(30).nullish(),
   labHours: z.coerce.number().int().min(0).max(30).nullish(),
   tutHours: z.coerce.number().int().min(0).max(30).nullish(),
-  courseLevel: z.coerce.number().int().min(1).max(12).nullish(),
-  courseType: z.string().trim().max(50).nullish(),
+  courseLevel: z.coerce.number().int().refine((v) => [100, 200, 300, 400, 500, 600].includes(v), {
+    message: 'courseLevel must be one of 100, 200, 300, 400, 500, 600',
+  }).nullish(),
+  courseType: z.enum(['Core', 'Elective', 'Major', 'Service', 'Remedial']).nullish(),
   description: z.string().max(4000).nullish(),
   objectives: z.string().max(4000).nullish(),
   isGraduate: z.boolean().optional(),

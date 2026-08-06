@@ -97,9 +97,9 @@ router.put('/study-plans/:id', requirePermission('STUDY_PLAN', 'UPDATE'), valida
 router.post('/study-plans/:id/clone', requirePermission('STUDY_PLAN', 'CREATE'), validate(s.idParam, 'params'), aca.cloneStudyPlan);
 router.get('/study-plans/:id/validate', requirePermission('STUDY_PLAN', 'READ'), validate(s.idParam, 'params'), aca.validateStudyPlan);
 router.post('/study-plans/:id/categories', requirePermission('STUDY_PLAN', 'UPDATE'), validateAll({ params: s.idParam, body: s.planCategoryCreate }), aca.addPlanCategory);
-router.put('/study-plans/:id/categories/:categoryId', requirePermission('STUDY_PLAN', 'UPDATE'), aca.updatePlanCategory);
-router.delete('/study-plans/:id/categories/:categoryId', requirePermission('STUDY_PLAN', 'UPDATE'), aca.deletePlanCategory);
-router.post('/study-plans/:id/categories/:categoryId/courses', requirePermission('STUDY_PLAN', 'UPDATE'), validate(s.planCourseAdd), aca.addPlanCourse);
+router.put('/study-plans/:id/categories/:categoryId', requirePermission('STUDY_PLAN', 'UPDATE'), validateAll({ params: s.categoryIdParam, body: s.planCategoryCreate.partial() }), aca.updatePlanCategory);
+router.delete('/study-plans/:id/categories/:categoryId', requirePermission('STUDY_PLAN', 'UPDATE'), validate(s.categoryIdParam, 'params'), aca.deletePlanCategory);
+router.post('/study-plans/:id/categories/:categoryId/courses', requirePermission('STUDY_PLAN', 'UPDATE'), validateAll({ params: s.categoryIdParam, body: s.planCourseAdd }), aca.addPlanCourse);
 router.delete('/study-plans/:id/courses/:planCourseId', requirePermission('STUDY_PLAN', 'UPDATE'), aca.removePlanCourse);
 
 /* --------------------------- Years & semesters --------------------------- */

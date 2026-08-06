@@ -26,7 +26,8 @@ function errText(err, t) {
   return details.length ? details.join('\n') : err?.message || t('common.requestFailed');
 }
 
-const COURSE_TYPES = ['Core', 'Elective', 'GeneralEducation', 'Lab', 'Seminar'];
+const COURSE_TYPES = ['Core', 'Elective', 'Major', 'Service', 'Remedial'];
+const COURSE_LEVELS = [100, 200, 300, 400, 500, 600];
 const PREREQ_TYPES = ['Prerequisite', 'Corequisite', 'Recommended'];
 const CATEGORY_TYPES = ['Mandatory', 'Elective', 'General', 'Core', 'Graduation'];
 
@@ -107,7 +108,9 @@ function CourseFormModal({ course, onClose, onSaved }) {
         </div>
         <div className="col-md-3">
           <label className="form-label">{t('academic.curriculum.courseLevel')}</label>
-          <input type="number" min={1} max={12} className="form-control" value={form.courseLevel} onChange={(e) => setForm({ ...form, courseLevel: e.target.value })} />
+          <select className="form-select" value={form.courseLevel} onChange={(e) => setForm({ ...form, courseLevel: e.target.value })}>
+            {COURSE_LEVELS.map((lvl) => <option key={lvl} value={lvl}>{lvl}</option>)}
+          </select>
         </div>
         <div className="col-md-3">
           <label className="form-label">{t('academic.curriculum.courseType')}</label>
@@ -238,7 +241,7 @@ function CoursesTab() {
   const canCreate = hasPermission('COURSE', 'CREATE');
   const canDelete = hasPermission('COURSE', 'DELETE');
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ['curr-courses', page, size, search],
     queryFn: async () => (await api.get('/masters/courses', { params: { page, size, ...(search ? { search } : {}) } })).data,
   });
@@ -280,6 +283,17 @@ function CoursesTab() {
     ...(canManage ? [{ icon: <Settings2 size={14} />, label: t('academic.curriculum.edit'), onClick: (row) => setFormModal({ mode: 'edit', course: row }) }] : []),
     ...(canDelete ? [{ icon: <Trash2 size={14} />, label: t('academic.curriculum.deactivate'), onClick: confirmDeactivate }] : []),
   ];
+
+  if (isError) {
+    return (
+      <div className="alert alert-danger m-3" role="alert">
+        {t('common.failedToLoad')}: {error?.message ?? t('common.requestFailed')}
+        <button className="btn btn-sm btn-outline-danger ms-3" onClick={() => refetch()}>
+          {t('common.retry')}
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div>
@@ -615,7 +629,7 @@ function StudyPlansTab() {
   const canCreate = hasPermission('STUDY_PLAN', 'CREATE');
   const { options: programs } = useMasterOptions('/masters/programs?size=200');
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ['curr-plans', page, size, programFilter],
     queryFn: async () => (await api.get('/masters/study-plans', { params: { page, size, ...(programFilter ? { programId: programFilter } : {}) } })).data,
   });
@@ -636,6 +650,17 @@ function StudyPlansTab() {
     { icon: <BookOpen size={14} />, label: t('academic.curriculum.managePlan'), onClick: (row) => setManageId(row.StudyPlanId) },
     ...(canManage ? [{ icon: <Settings2 size={14} />, label: t('academic.curriculum.edit'), onClick: (row) => setFormModal({ mode: 'edit', plan: row }) }] : []),
   ];
+
+  if (isError) {
+    return (
+      <div className="alert alert-danger m-3" role="alert">
+        {t('common.failedToLoad')}: {error?.message ?? t('common.requestFailed')}
+        <button className="btn btn-sm btn-outline-danger ms-3" onClick={() => refetch()}>
+          {t('common.retry')}
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div>
@@ -779,7 +804,7 @@ function BatchesTab() {
   const canCreate = hasPermission('MASTERS', 'CREATE');
   const { options: programs } = useMasterOptions('/masters/programs?size=200');
 
-  const { data: batches = [], isLoading } = useQuery({
+  const { data: batches = [], isLoading, isError, error, refetch } = useQuery({
     queryKey: ['curr-batches', programId],
     queryFn: async () => (await api.get('/masters/batches', { params: { programId } })).data?.data ?? [],
     enabled: Boolean(programId),
@@ -797,6 +822,17 @@ function BatchesTab() {
   ];
 
   const actions = canManage ? [{ icon: <Settings2 size={14} />, label: t('academic.curriculum.edit'), onClick: (row) => setFormModal({ mode: 'edit', batch: row }) }] : [];
+
+  if (isError) {
+    return (
+      <div className="alert alert-danger m-3" role="alert">
+        {t('common.failedToLoad')}: {error?.message ?? t('common.requestFailed')}
+        <button type="button" className="btn btn-sm btn-outline-danger ms-3" onClick={() => refetch()}>
+          {t('common.retry')}
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div>
