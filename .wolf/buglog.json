@@ -2650,6 +2650,42 @@
       "related_bugs": ["bug-137", "bug-139"],
       "occurrences": 1,
       "last_seen": "2026-08-05T10:45:00Z"
+    },
+    {
+      "id": "bug-141",
+      "timestamp": "2026-08-05T15:35:00Z",
+      "error_message": "User Management page: typing an email into Search + selecting a Type filter returned \"0 records\" / \"No records found\" for a user (hajer94hct@gmail.com) that definitely exists and matches the filter.",
+      "file": "frontend/src/pages/admin/UsersPage.jsx",
+      "root_cause": "Two separate things. (1) Confirmed NOT a search-logic bug: the backend SQL/repository/route/schema for GET /admin/users all work correctly -- curl-verified the exact same page/size/search/userType params against the live API returned the correct single row. Morgan request logs (backend_server.log) showed the browser's actual requests during the reported window all came back HTTP 403 (Missing permission: USERS:READ), not empty results -- ahmed (UserId 7, roles SUPER_ADMIN+ADMINISTRATOR+others, both of which grant USERS:READ per RolePermission) hit a run of 403s on every GET (with or without search/userType) for a stretch, then it started working again. DB permissions were confirmed fully correct throughout and the Redis perm:user:7 cache key was empty/expired by the time this was investigated, so the original trigger for the transient 403 run could not be reproduced/root-caused with certainty (suspected permission-cache-related race, self-recovered once the 5-minute TTL lapsed). (2) The REAL, fixable bug: UsersPage.jsx's users-list useQuery had no isError handling at all -- any query failure (permission error, network error, etc.) fell through to `const rows = data?.data ?? []`, silently rendering an empty 'No records found' table indistinguishable from a genuine zero-result search. This is why a real 403 permission error was misread as 'search is broken'.",
+      "fix": "Added isError/error/refetch destructuring to the users-list useQuery and an early-return alert-danger block (mirrors the existing pattern in students/StudentListPage.jsx) showing the actual error message with a Retry button, instead of silently rendering an empty table. New i18n keys admin.users.failedToLoad/retry (en+ar). The underlying transient 403 cause was NOT independently reproduced or fixed -- if it recurs, check Redis `sis:perm:user:<id>` cache state and whether `invalidatePermissions` fires correctly around any concurrent role/session changes for that user at the time.",
+      "tags": ["frontend", "error-handling", "permissions", "silent-failure", "users-page", "unresolved-root-cause"],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-08-05T15:35:00Z"
+    },
+    {
+      "id": "bug-142",
+      "timestamp": "2026-08-06T00:00:00Z",
+      "error_message": "POST /masters/courses always fails: any courseLevel that passes the Zod schema (1-12) violates the DB's CK_Course_Level CHECK constraint (100/200/300/400/500/600 only), and vice versa -- the two layers describe mutually exclusive value ranges, so no request could ever succeed. Also courseType='GeneralEducation' (a value the frontend's own CourseFormModal dropdown offers) is rejected by CK_Course_Type, which only allows Core/Elective/Major/Service/Remedial.",
+      "file": "backend/src/api/masters/masters.schemas.js",
+      "root_cause": "courseCreate's courseLevel was `z.coerce.number().int().min(1).max(12)` while Database/Schema/03_Academic_Structure.sql's CK_Course_Level CHECK constraint is `CourseLevel IN (100,200,300,400,500,600)` -- looks like whoever wrote the Zod schema mentally modeled 'level' as a small ordinal (1-12) instead of the DB's actual 100-increment course-numbering convention. Separately, courseType had no enum restriction in Zod at all (`z.string().trim().max(50)`), so the frontend's COURSE_TYPES list (`Core/Elective/GeneralEducation/Lab/Seminar` in frontend/src/pages/academic/CurriculumPage.jsx) was never validated against CK_Course_Type (`Core/Elective/Major/Service/Remedial`) and 3 of its 5 options were guaranteed to 409 on save. Discovered while scripting a bulk course import via the live API (not raw SQL) for a new BEng Mechanical Engineering program/study-plan -- the very first POST /masters/courses call failed and the DB CHECK constraint had to be read directly to find the true valid domain.",
+      "fix": "courseLevel changed to `z.coerce.number().int().refine(v => [100,200,300,400,500,600].includes(v))`; courseType changed to `z.enum(['Core','Elective','Major','Service','Remedial'])`. Frontend CurriculumPage.jsx: COURSE_TYPES array corrected to match the DB enum, new COURSE_LEVELS = [100,200,300,400,500,600] constant, and the free-number courseLevel `<input type=number min=1 max=12>` replaced with a `<select>` populated from COURSE_LEVELS (same closed-dropdown pattern as the earlier CategoryType fix this session). Updated courseTypes i18n keys (en+ar) to match. Backend restarted to pick up the schema fix; live-verified by successfully creating 28 real courses via the API afterward.",
+      "tags": ["backend", "validation", "zod", "check-constraint", "courses", "masters", "data-model-mismatch"],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-08-06T00:00:00Z"
+    },
+    {
+      "id": "bug-143",
+      "timestamp": "2026-08-06T00:15:00Z",
+      "error_message": "POST /masters/study-plans/:id/categories/:categoryId/courses always returns 404 \"Study plan category '<id>' was not found\" even when the category was JUST created successfully under that exact study plan moments earlier. Same failure mode on PUT/DELETE /masters/study-plans/:id/categories/:categoryId.",
+      "file": "backend/src/api/masters/masters.routes.js",
+      "root_cause": "None of these three routes had params validation (`validate`/`validateAll` for `req.params`), so Express's `:id`/`:categoryId` path params arrived as raw STRINGS. academic.service.js's addCourseToStudyPlan/updateCategory/deleteCategory all do a strict `category.StudyPlanId !== planId` (or `before.StudyPlanId !== planId`) comparison -- `StudyPlanId` from the DB is a JS Number, so e.g. `6 !== \"6\"` evaluates true and the (perfectly real, perfectly matching) category is reported as not found. Discovered live while scripting the same bulk curriculum import above -- program/courses/study-plan/categories all created fine (their routes DO validate params), but every course-mapping POST 404'd.",
+      "fix": "Added `categoryIdParam` schema (`{ id: coerced positive int, categoryId: coerced positive int }`) to masters.schemas.js. Wired it into all three routes via `validate(s.categoryIdParam, 'params')` / `validateAll({ params: s.categoryIdParam, body: ... })` -- the shared `validate`/`validateAll` middleware writes the coerced values back onto `req.params` (confirmed by reading shared/validation.js), so the controllers' existing `req.params.id`/`req.params.categoryId` reads now receive real Numbers with no other code changes needed. `removePlanCourse`'s sibling route was checked and does NOT have this bug (its service passes planCourseId straight into a parameterized SQL DELETE with no JS-side strict-equality check), so it was left alone. Backend restarted; live-verified by mapping 28 real courses into a real study plan afterward with zero 404s.",
+      "tags": ["backend", "validation", "type-coercion", "study-plan", "masters", "silent-string-vs-number"],
+      "related_bugs": ["bug-142"],
+      "occurrences": 1,
+      "last_seen": "2026-08-06T00:15:00Z"
     }
   ]
 }
